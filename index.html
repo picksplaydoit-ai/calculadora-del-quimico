@@ -1171,12 +1171,19 @@ img, video { max-width: 100%; height: auto; }
                             <label class="text-[9px] font-bold text-slate-400 uppercase">Concentración Estándar</label>
                             <input type="number" id="ucStdConc" oninput="calculateUniformity()" class="w-full p-4 bg-slate-50 border rounded-2xl text-center font-black text-xl outline-none">
                         </div>
+                        <div>
+                            <label class="text-[9px] font-bold text-slate-400 uppercase">Etapa USP &lt;905&gt;</label>
+                            <select id="ucStage" onchange="setUCStage()" class="w-full p-3 bg-slate-50 border rounded-2xl text-center font-black text-sm outline-none">
+                                <option value="10">Etapa 1 (n = 10, k = 2.4)</option>
+                                <option value="30">Etapa 2 (n = 30, k = 2.0)</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
                 <div class="md:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
-                        <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Unidades USP (n=10)</span>
+                        <span id="ucTableTitle" class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Unidades USP (n=10)</span>
                         <button onclick="fillUCDemo()" class="text-[9px] font-bold text-indigo-600 px-3 py-1 rounded-lg border">Ejemplo</button>
                     </div>
                     <table class="excel-table text-center">
@@ -1224,7 +1231,7 @@ img, video { max-width: 100%; height: auto; }
                         </div>
                     </div>
                 </div>
-                <div id="fieldValence" class="hidden space-y-1"><label class="text-[10px] font-black text-amber-600 uppercase">Valencia / #H+</label><input type="number" id="solValence" oninput="calculateSolution()" class="w-full px-4 py-4 bg-amber-50 border-2 border-amber-200 rounded-2xl text-xl font-bold text-center"></div>
+                <div id="fieldValence" class="hidden space-y-1"><label class="text-[10px] font-black text-amber-600 uppercase">Valencia / #H+</label><input type="number" id="solValence" placeholder="Ej. 1, 2..." oninput="calculateSolution()" class="w-full px-4 py-4 bg-amber-50 border-2 border-amber-200 rounded-2xl text-xl font-bold text-center"></div>
                 <div id="fieldDensity" class="hidden space-y-1"><label class="text-[10px] font-black text-blue-600 uppercase">Densidad (g/mL)</label><input type="number" id="solDensity" oninput="calculateSolution()" class="w-full px-4 py-4 bg-blue-50 border-2 border-blue-200 rounded-2xl text-xl font-bold text-center"></div>
                 <div class="bg-indigo-600 rounded-[3rem] p-10 text-white shadow-2xl">
                     <span class="text-[11px] font-black uppercase opacity-50 block tracking-widest">Carga Necesaria</span>
@@ -1492,6 +1499,15 @@ img, video { max-width: 100%; height: auto; }
         });
 
         // --- UNIFORMIDAD USP <905> ---
+        function setUCStage() {
+            const targetN = parseInt(document.getElementById('ucStage').value, 10) || 10;
+            const tbody = document.getElementById('ucTableBody');
+            document.getElementById('ucTableTitle').innerText = `Unidades USP (n=${targetN})`;
+            while (tbody.children.length < targetN) addUCRow();
+            while (tbody.children.length > targetN) tbody.lastElementChild.remove();
+            calculateUniformity();
+        }
+
         function addUCRow() {
             const tbody = document.getElementById('ucTableBody');
             const rowCount = tbody.children.length + 1;
@@ -1503,6 +1519,8 @@ img, video { max-width: 100%; height: auto; }
         function calculateUniformity() {
             const stdArea = parseFloat(document.getElementById('ucStdArea').value);
             const stdConc = parseFloat(document.getElementById('ucStdConc').value);
+            const targetN = parseInt((document.getElementById('ucStage') || {}).value, 10) || 10;
+            const k = targetN === 30 ? 2.0 : 2.4;
             const areas = document.querySelectorAll('.uc-area'), concs = document.querySelectorAll('.uc-conc'), results = document.querySelectorAll('.uc-res');
             let values = [];
             areas.forEach((el, i) => {
@@ -1513,29 +1531,75 @@ img, video { max-width: 100%; height: auto; }
                     values.push(perc);
                 } else results[i].innerText = "--";
             });
-            if (values.length >= 2) {
-                const mean = values.reduce((a, b) => a + b, 0) / values.length;
-                const sd = Math.sqrt(values.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (values.length - 1));
-                document.getElementById('ucMean').innerText = mean.toFixed(2) + "%";
-                document.getElementById('ucSD').innerText = sd.toFixed(3);
-                const k = 2.4; 
-                let VA;
-                // Lógica de cálculo solicitada para VA
-                if (mean >= 98.5 && mean <= 101.5) VA = k * sd;
-                else if (mean < 98.5) VA = Math.abs(98.5 - mean) + (k * sd);
-                else VA = Math.abs(mean - 101.5) + (k * sd);
-                document.getElementById('ucVA').innerText = VA.toFixed(2);
-                const sEl = document.getElementById('ucStatus');
-                sEl.innerText = VA <= 15.0 ? "CUMPLE (VA ≤ 15.0)" : "NO CUMPLE (VA > 15.0)";
-                sEl.className = VA <= 15.0 ? "text-[10px] font-bold uppercase mt-2 text-emerald-400" : "text-[10px] font-bold uppercase mt-2 text-amber-400";
+
+            const meanEl = document.getElementById('ucMean');
+            const sdEl = document.getElementById('ucSD');
+            const vaEl = document.getElementById('ucVA');
+            const sEl = document.getElementById('ucStatus');
+
+            if (values.length < 2) {
+                meanEl.innerText = "0.00%";
+                sdEl.innerText = "0.000";
+                vaEl.innerText = "--";
+                sEl.innerText = `Esperando datos (0/${targetN})`;
+                sEl.className = "text-[10px] font-bold uppercase mt-2 text-slate-300";
+                return;
+            }
+
+            const mean = values.reduce((a, b) => a + b, 0) / values.length;
+            const sd = Math.sqrt(values.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (values.length - 1));
+            meanEl.innerText = mean.toFixed(2) + "%";
+            sdEl.innerText = sd.toFixed(3);
+
+            // USP <905> Valor de referencia M (para T <= 101.5%, defecto T = 100.0%)
+            let M = mean;
+            if (mean < 98.5) M = 98.5;
+            else if (mean > 101.5) M = 101.5;
+
+            const VA = Math.abs(M - mean) + (k * sd);
+            vaEl.innerText = VA.toFixed(2);
+
+            if (values.length < targetN) {
+                sEl.innerText = `Faltan unidades (${values.length}/${targetN}) — k=${k}`;
+                sEl.className = "text-[10px] font-bold uppercase mt-2 text-amber-300";
+                return;
+            }
+
+            if (targetN === 10) {
+                if (VA <= 15.0) {
+                    sEl.innerText = "CUMPLE USP <905> ETAPA 1 (VA ≤ 15.0)";
+                    sEl.className = "text-[10px] font-bold uppercase mt-2 text-emerald-400";
+                } else {
+                    sEl.innerText = "NO CUMPLE L1 (VA > 15.0) — Pasar a Etapa 2 (n=30)";
+                    sEl.className = "text-[10px] font-bold uppercase mt-2 text-amber-400";
+                }
+            } else {
+                const lowLim = 0.75 * M, highLim = 1.25 * M;
+                const outOfRange = values.some(v => v < lowLim || v > highLim);
+                if (VA <= 15.0 && !outOfRange) {
+                    sEl.innerText = "CUMPLE USP <905> ETAPA 2 (VA ≤ 15.0 y ±25% M)";
+                    sEl.className = "text-[10px] font-bold uppercase mt-2 text-emerald-400";
+                } else if (outOfRange) {
+                    sEl.innerText = `NO CUMPLE L2 (Unidad fuera de ${lowLim.toFixed(1)}%–${highLim.toFixed(1)}%)`;
+                    sEl.className = "text-[10px] font-bold uppercase mt-2 text-red-400";
+                } else {
+                    sEl.innerText = "NO CUMPLE L2 (VA > 15.0)";
+                    sEl.className = "text-[10px] font-bold uppercase mt-2 text-red-400";
+                }
             }
         }
 
         // --- CROMATOGRAFÍA ---
+        function renumberChromRows() {
+            document.querySelectorAll('#chromSampleTableBody tr').forEach((tr, idx) => {
+                if (tr.firstElementChild) tr.firstElementChild.innerText = idx + 1;
+            });
+        }
         function addChromSampleRow() {
             const tbody = document.getElementById('chromSampleTableBody');
+            const rowCount = tbody.children.length + 1;
             const tr = document.createElement('tr');
-            tr.innerHTML = `<td class="text-center text-[10px] font-mono bg-slate-50 border-r">?</td><td><input type="number" step="any" class="chrom-sample-area" oninput="calculateChromSamples()"></td><td><input type="number" step="any" class="chrom-sample-conc" oninput="calculateChromSamples()"></td><td class="bg-indigo-50/50 text-center text-xs font-bold text-indigo-700 chrom-purity-result">--</td><td class="text-center"><button onclick="this.closest('tr').remove(); calculateChromSamples();" class="text-slate-300">×</button></td>`;
+            tr.innerHTML = `<td class="text-center text-[10px] font-mono bg-slate-50 border-r text-slate-400">${rowCount}</td><td><input type="number" step="any" class="chrom-sample-area" oninput="calculateChromSamples()"></td><td><input type="number" step="any" class="chrom-sample-conc" oninput="calculateChromSamples()"></td><td class="bg-indigo-50/50 text-center text-xs font-bold text-indigo-700 chrom-purity-result">--</td><td class="text-center"><button onclick="this.closest('tr').remove(); renumberChromRows(); calculateChromSamples();" class="text-red-500 font-bold px-2">×</button></td>`;
             tbody.appendChild(tr);
         }
 
@@ -1560,14 +1624,25 @@ img, video { max-width: 100%; height: auto; }
         }
 
         // --- ESTADÍSTICA ---
+        function renumberStatRows() {
+            document.querySelectorAll('#statsTableBody tr').forEach((tr, idx) => {
+                if (tr.firstElementChild) tr.firstElementChild.innerText = idx + 1;
+            });
+        }
         function addStatRow(v = '') {
             statRows++; const tr = document.createElement('tr');
-            tr.innerHTML = `<td class="text-center text-[9px] font-mono bg-slate-50 border-r w-12 border-slate-200 text-slate-400">${statRows}</td><td><input type="number" step="any" class="stat-input w-full" value="${v}" oninput="calculateStats()"></td><td class="w-8 text-center border-slate-200"><button onclick="this.closest('tr').remove(); calculateStats();" class="text-slate-300">×</button></td>`;
+            const idx = document.getElementById('statsTableBody').children.length + 1;
+            tr.innerHTML = `<td class="text-center text-[9px] font-mono bg-slate-50 border-r w-12 border-slate-200 text-slate-400">${idx}</td><td><input type="number" step="any" class="stat-input w-full" value="${v}" oninput="calculateStats()"></td><td class="w-8 text-center border-slate-200"><button onclick="this.closest('tr').remove(); renumberStatRows(); calculateStats();" class="text-red-500 font-bold px-2">×</button></td>`;
             document.getElementById('statsTableBody').appendChild(tr);
         }
         function calculateStats() {
             const vs = Array.from(document.querySelectorAll('.stat-input')).map(i => i.value).filter(v => v !== "").map(Number);
-            if(vs.length === 0) return;
+            if(vs.length === 0) {
+                document.getElementById('statMean').innerText = "0.00";
+                document.getElementById('statStdDev').innerText = "0.000";
+                document.getElementById('statCV').innerText = "0.0%";
+                return;
+            }
             const m = vs.reduce((a, b) => a + b, 0) / vs.length;
             document.getElementById('statMean').innerText = m.toFixed(2);
             let s = 0; if(vs.length > 1) s = Math.sqrt(vs.reduce((a, b) => a + Math.pow(b - m, 2), 0) / (vs.length - 1));
@@ -1576,18 +1651,46 @@ img, video { max-width: 100%; height: auto; }
         }
 
         // --- REGRESIÓN E INTERPOLACIÓN ---
+        function renumberRegRows() {
+            document.querySelectorAll('#dataTableBody tr').forEach((tr, idx) => {
+                if (tr.firstElementChild) tr.firstElementChild.innerText = idx + 1;
+            });
+        }
         function addRow(vx='', vy='') {
             regRows++; const tr = document.createElement('tr');
-            tr.innerHTML = `<td class="text-center text-[10px] font-mono bg-slate-50 border-r border-slate-200 text-slate-400">${regRows}</td><td><input type="number" step="any" class="reg-x-input" value="${vx}" oninput="calculateRegression()"></td><td><input type="number" step="any" class="reg-y-input" value="${vy}" oninput="calculateRegression()"></td><td class="text-center"><button onclick="this.closest('tr').remove(); calculateRegression();" class="text-red-400 px-2">×</button></td>`;
+            const idx = document.getElementById('dataTableBody').children.length + 1;
+            tr.innerHTML = `<td class="text-center text-[10px] font-mono bg-slate-50 border-r border-slate-200 text-slate-400">${idx}</td><td><input type="number" step="any" class="reg-x-input" value="${vx}" oninput="calculateRegression()"></td><td><input type="number" step="any" class="reg-y-input" value="${vy}" oninput="calculateRegression()"></td><td class="text-center"><button onclick="this.closest('tr').remove(); renumberRegRows(); calculateRegression();" class="text-red-500 font-bold px-2">×</button></td>`;
             document.getElementById('dataTableBody').appendChild(tr);
         }
 
+        function resetRegressionDisplay() {
+            regModel = { m: 0, b: 0, hasData: false };
+            document.getElementById('equationDisplay').innerText = "y = 0.0000x + 0.0000";
+            document.getElementById('slopeRes').innerText = "0.0000";
+            document.getElementById('interceptRes').innerText = "0.0000";
+            document.getElementById('rRes').innerText = "0.0000";
+            document.getElementById('r2Res').innerText = "0.0000";
+            if (chartInstance) {
+                chartInstance.data.datasets[0].data = [];
+                chartInstance.data.datasets[1].data = [];
+                chartInstance.update();
+            }
+        }
+
         function calculateRegression() {
-            const xs = Array.from(document.querySelectorAll('.reg-x-input')).map(i => i.value).filter(v => v !== "").map(Number), ys = Array.from(document.querySelectorAll('.reg-y-input')).map(i => i.value).filter(v => v !== "").map(Number);
-            if(xs.length < 2 || xs.length !== ys.length) { regModel.hasData = false; return; }
+            const xs = [], ys = [];
+            document.querySelectorAll('#dataTableBody tr').forEach(tr => {
+                const xVal = tr.querySelector('.reg-x-input').value;
+                const yVal = tr.querySelector('.reg-y-input').value;
+                if (xVal !== "" && yVal !== "") {
+                    const x = Number(xVal), y = Number(yVal);
+                    if (!Number.isNaN(x) && !Number.isNaN(y)) { xs.push(x); ys.push(y); }
+                }
+            });
+            if(xs.length < 2) { resetRegressionDisplay(); return; }
             const n = xs.length; let sX = 0, sY = 0, sXY = 0, sXX = 0, sYY = 0;
             for(let i=0; i<n; i++) { sX += xs[i]; sY += ys[i]; sXY += xs[i]*ys[i]; sXX += xs[i]*xs[i]; sYY += ys[i]*ys[i]; }
-            const den = (n * sXX - sX * sX); if(den === 0) return;
+            const den = (n * sXX - sX * sX); if(den === 0) { resetRegressionDisplay(); return; }
             const m = (n * sXY - sX * sY) / den, b = (sY - m * sX) / n;
             const rNum = (n * sXY - sX * sY);
             const rDen = Math.sqrt((n * sXX - sX * sX) * (n * sYY - sY * sY));
@@ -1602,9 +1705,21 @@ img, video { max-width: 100%; height: auto; }
             updateChart(xs, ys, m, b);
         }
 
-        function calculateXtoY() { const v = parseFloat(document.getElementById('interpInputX').value); if(!isNaN(v) && regModel.hasData) document.getElementById('interpResultY').innerText = (regModel.m * v + regModel.b).toFixed(4); }
-        function calculateYtoX() { const v = parseFloat(document.getElementById('interpInputY').value); if(!isNaN(v) && regModel.hasData && regModel.m !== 0) document.getElementById('interpResultX').innerText = ((v - regModel.b)/regModel.m).toFixed(4); }
-        function syncInterpolation() { if(regModel.hasData) document.getElementById('interpEquationInfo').innerText = `Curva actual: y = ${regModel.m.toFixed(4)}x ${regModel.b >= 0 ? '+' : '-'} ${Math.abs(regModel.b).toFixed(4)}`; }
+        function calculateXtoY() {
+            const v = parseFloat(document.getElementById('interpInputX').value);
+            document.getElementById('interpResultY').innerText = (!isNaN(v) && regModel.hasData) ? (regModel.m * v + regModel.b).toFixed(4) : "--";
+        }
+        function calculateYtoX() {
+            const v = parseFloat(document.getElementById('interpInputY').value);
+            document.getElementById('interpResultX').innerText = (!isNaN(v) && regModel.hasData && regModel.m !== 0) ? ((v - regModel.b)/regModel.m).toFixed(4) : "--";
+        }
+        function syncInterpolation() {
+            document.getElementById('interpEquationInfo').innerText = regModel.hasData
+                ? `Curva actual: y = ${regModel.m.toFixed(4)}x ${regModel.b >= 0 ? '+' : '-'} ${Math.abs(regModel.b).toFixed(4)}`
+                : "Primero ingrese al menos 2 puntos en Regresión Curvas";
+            calculateXtoY();
+            calculateYtoX();
+        }
 
         // --- SOLUCIONES ---
         function setReagentType(t) {
@@ -1689,7 +1804,9 @@ img, video { max-width: 100%; height: auto; }
         }
         function calculateChromRepro() {
             const a1 = parseFloat(document.getElementById('chromArea1').value), c1 = parseFloat(document.getElementById('chromConc1').value), a2 = parseFloat(document.getElementById('chromArea2').value), c2 = parseFloat(document.getElementById('chromConc2').value);
-            if(!isNaN(a1) && !isNaN(c1) && !isNaN(a2) && !isNaN(c2) && a2 !== 0 && c1 !== 0) document.getElementById('chromResult').innerText = ((a1 / a2) * (c2 / c1) * 100).toFixed(2) + "%";
+            document.getElementById('chromResult').innerText = (!isNaN(a1) && !isNaN(c1) && !isNaN(a2) && !isNaN(c2) && a2 !== 0 && c1 !== 0)
+                ? ((a1 / a2) * (c2 / c1) * 100).toFixed(2) + "%"
+                : "--";
         }
     </script>
 </body>
