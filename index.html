@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>La Calculadora del Químico</title>
+    <style>/* Tailwind CSS - Pre-compiled utilities for La Calculadora del Quimico */
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; font-family: ui-sans-serif, system-ui, sans-serif; }
+body { margin: 0; line-height: inherit; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+code, kbd, samp, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 1em; }
+small { font-size: 80%; }
+sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+sub { bottom: -0.25em; } sup { top: -0.5em; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+button, input, optgroup, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button, [type='button'], [type='reset'], [type='submit'] { -webkit-appearance: button; background-color: transparent; background-image: none; }
+:-moz-focusring { outline: auto; }
+:-moz-ui-invalid { box-shadow: none; }
+progress { vertical-align: baseline; }
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
+[type='search'] { -webkit-appearance: textfield; outline-offset: -2px; }
+::-webkit-search-decoration { -webkit-appearance: none; }
+::-webkit-file-upload-button { -webkit-appearance: button; font: inherit; }
+summary { display: list-item; }
+blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre { margin: 0; }
+fieldset { margin: 0; padding: 0; }
+legend { padding: 0; }
+ol, ul, menu { list-style: none; margin: 0; padding: 0; }
+textarea { resize: vertical; }
+input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
+button, [role='button'] { cursor: pointer; }
+:disabled { cursor: default; }
+img, svg, video, canvas, audio, iframe, embed, object { display: block; vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+[hidden] { display: none; }
+
+/* Layout */
+.container { width: 100%; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.inline { display: inline; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+.table { display: table; }
+
+/* Flexbox */
+.flex-row { flex-direction: row; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-nowrap { flex-wrap: nowrap; }
+.flex-1 { flex: 1 1 0%; }
+.flex-auto { flex: 1 1 auto; }
+.flex-none { flex: none; }
+.flex-shrink-0 { flex-shrink: 0; }
+.flex-grow { flex-grow: 1; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.self-center { align-self: center; }
+
+/* Grid */
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.col-span-2 { grid-column: span 2 / span 2; }
+.col-span-3 { grid-column: span 3 / span 3; }
+.row-span-2 { grid-row: span 2 / span 2; }
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+
+/* Spacing - Padding */
+.p-1 { padding: 0.25rem; }
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.p-7 { padding: 1.75rem; }
+.p-8 { padding: 2rem; }
+.p-10 { padding: 2.5rem; }
+.p-12 { padding: 3rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-3 { padding-top: 0.75rem; }
+.pt-4 { padding-top: 1rem; }
+.pb-12 { padding-bottom: 3rem; }
+.pl-4 { padding-left: 1rem; }
+.pr-4 { padding-right: 1rem; }
+
+/* Spacing - Margin */
+.m-0 { margin: 0; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.ml-auto { margin-left: auto; }
+
+/* Sizing */
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-6 { height: 1.5rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.h-10 { height: 2.5rem; }
+.h-12 { height: 3rem; }
+.h-16 { height: 4rem; }
+.w-4 { width: 1rem; }
+.w-5 { width: 1.25rem; }
+.w-6 { width: 1.5rem; }
+.w-8 { width: 2rem; }
+.w-9 { width: 2.25rem; }
+.w-10 { width: 2.5rem; }
+.w-12 { width: 3rem; }
+.w-16 { width: 4rem; }
+.w-24 { width: 6rem; }
+.w-full { width: 100%; }
+.min-h-screen { min-height: 100vh; }
+.max-w-sm { max-width: 24rem; }
+.max-w-7xl { max-width: 80rem; }
+.max-h-64 { max-height: 16rem; }
+
+/* Position */
+.static { position: static; }
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.sticky { position: sticky; }
+.top-0 { top: 0; }
+.top-2 { top: 0.5rem; }
+.bottom-0 { bottom: 0; }
+.left-0 { left: 0; }
+.right-0 { right: 0; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.z-10 { z-index: 10; }
+.z-50 { z-index: 50; }
+
+/* Overflow */
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.overflow-x-hidden { overflow-x: hidden; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.whitespace-nowrap { white-space: nowrap; }
+
+/* Typography */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.font-thin { font-weight: 100; }
+.font-light { font-weight: 300; }
+.font-normal { font-weight: 400; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-black { font-weight: 900; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.italic { font-style: italic; }
+.uppercase { text-transform: uppercase; }
+.lowercase { text-transform: lowercase; }
+.capitalize { text-transform: capitalize; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.text-5xl { font-size: 3rem; line-height: 1; }
+.text-6xl { font-size: 3.75rem; line-height: 1; }
+.text-7xl { font-size: 4.5rem; line-height: 1; }
+.text-\[9px\] { font-size: 9px; }
+.text-\[10px\] { font-size: 10px; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[8px\] { font-size: 8px; }
+.text-\[12px\] { font-size: 12px; }
+
+/* Letter Spacing */
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-tighter { letter-spacing: -0.05em; }
+.tracking-normal { letter-spacing: 0em; }
+.tracking-wide { letter-spacing: 0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.tracking-widest { letter-spacing: 0.1em; }
+
+/* Colors - Text */
+.text-white { color: #ffffff; }
+.text-black { color: #000000; }
+.text-slate-100 { color: #f1f5f9; }
+.text-slate-200 { color: #e2e8f0; }
+.text-slate-300 { color: #cbd5e1; }
+.text-slate-400 { color: #94a3b8; }
+.text-slate-500 { color: #64748b; }
+.text-slate-600 { color: #475569; }
+.text-slate-700 { color: #334155; }
+.text-slate-800 { color: #1e293b; }
+.text-slate-900 { color: #0f172a; }
+.text-indigo-500 { color: #6366f1; }
+.text-indigo-600 { color: #4f46e5; }
+.text-indigo-700 { color: #4338ca; }
+.text-red-400 { color: #f87171; }
+.text-red-500 { color: #ef4444; }
+.text-red-600 { color: #dc2626; }
+.text-amber-500 { color: #f59e0b; }
+.text-amber-600 { color: #d97706; }
+.text-blue-500 { color: #3b82f6; }
+.text-blue-600 { color: #2563eb; }
+.text-emerald-500 { color: #10b981; }
+.text-emerald-600 { color: #059669; }
+.text-green-500 { color: #22c55e; }
+.text-green-600 { color: #16a34a; }
+
+/* Colors - Background */
+.bg-white { background-color: #ffffff; }
+.bg-black { background-color: #000000; }
+.bg-transparent { background-color: transparent; }
+.bg-slate-50 { background-color: #f8fafc; }
+.bg-slate-100 { background-color: #f1f5f9; }
+.bg-slate-200 { background-color: #e2e8f0; }
+.bg-slate-700 { background-color: #334155; }
+.bg-slate-800 { background-color: #1e293b; }
+.bg-slate-900 { background-color: #0f172a; }
+.bg-indigo-50 { background-color: #eef2ff; }
+.bg-indigo-100 { background-color: #e0e7ff; }
+.bg-indigo-400 { background-color: #818cf8; }
+.bg-indigo-500 { background-color: #6366f1; }
+.bg-indigo-600 { background-color: #4f46e5; }
+.bg-indigo-700 { background-color: #4338ca; }
+.bg-red-50 { background-color: #fef2f2; }
+.bg-red-100 { background-color: #fee2e2; }
+.bg-amber-50 { background-color: #fffbeb; }
+.bg-amber-500 { background-color: #f59e0b; }
+.bg-blue-50 { background-color: #eff6ff; }
+
+/* Border */
+.border { border-width: 1px; }
+.border-0 { border-width: 0px; }
+.border-2 { border-width: 2px; }
+.border-4 { border-width: 4px; }
+.border-b { border-bottom-width: 1px; }
+.border-b-8 { border-bottom-width: 8px; }
+.border-t { border-top-width: 1px; }
+.border-r { border-right-width: 1px; }
+.border-l-4 { border-left-width: 4px; }
+.border-t-8 { border-top-width: 8px; }
+.border-slate-100 { border-color: #f1f5f9; }
+.border-slate-200 { border-color: #e2e8f0; }
+.border-slate-300 { border-color: #cbd5e1; }
+.border-indigo-100 { border-color: #e0e7ff; }
+.border-indigo-200 { border-color: #c7d2fe; }
+.border-indigo-400\/30 { border-color: rgba(129,140,248,0.3); }
+.border-indigo-500 { border-color: #6366f1; }
+.border-indigo-600 { border-color: #4f46e5; }
+.border-indigo-700 { border-color: #4338ca; }
+.border-amber-200 { border-color: #fde68a; }
+.border-blue-200 { border-color: #bfdbfe; }
+.border-none { border-style: none; }
+
+/* Border Radius */
+.rounded { border-radius: 0.25rem; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-\[2\.5rem\] { border-radius: 2.5rem; }
+.rounded-\[3rem\] { border-radius: 3rem; }
+
+/* Shadow */
+.shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1); }
+.shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); }
+.shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1); }
+.shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+.shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.05); }
+
+/* Opacity */
+.opacity-0 { opacity: 0; }
+.opacity-30 { opacity: 0.3; }
+.opacity-50 { opacity: 0.5; }
+.opacity-60 { opacity: 0.6; }
+.opacity-70 { opacity: 0.7; }
+.opacity-80 { opacity: 0.8; }
+.opacity-100 { opacity: 1; }
+
+/* Transition */
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.duration-150 { transition-duration: 150ms; }
+.duration-200 { transition-duration: 200ms; }
+.duration-300 { transition-duration: 300ms; }
+
+/* Transform */
+.scale-95 { transform: scale(0.95); }
+.scale-100 { transform: scale(1); }
+.active\:scale-95:active { transform: scale(0.95); }
+.active\:scale-100:active { transform: scale(1); }
+.active\:bg-indigo-100:active { background-color: #e0e7ff; }
+.active\:text-red-700:active { color: #b91c1c; }
+.hover\:underline:hover { text-decoration: underline; }
+.focus\:ring-2:focus { box-shadow: 0 0 0 2px rgba(99,102,241,0.5); }
+.focus\:ring-indigo-500:focus { box-shadow: 0 0 0 2px rgba(79,70,229,0.5); }
+.outline-none { outline: none; }
+
+/* Cursor */
+.cursor-pointer { cursor: pointer; }
+.cursor-default { cursor: default; }
+
+/* Vertical align */
+.align-middle { vertical-align: middle; }
+.align-top { vertical-align: top; }
+
+/* Space */
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+.space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+.space-x-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
+
+/* Responsive breakpoints */
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:col-span-2 { grid-column: span 2; }
+}
+@media (min-width: 768px) {
+  .md\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .md\:text-left { text-align: left; }
+  .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:p-10 { padding: 2.5rem; }
+  .md\:col-span-2 { grid-column: span 2; }
+  .chart-container { height: 400px; }
+}
+@media (min-width: 1024px) {
+  .lg\:col-span-4 { grid-column: span 4 / span 4; }
+  .lg\:col-span-8 { grid-column: span 8 / span 8; }
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Additional utility classes found in HTML */
+.leading-tight { line-height: 1.25; }
+.text-\[\#6366f1\] { color: #6366f1; }
+.bg-\[\#4f46e5\] { background-color: #4f46e5; }
+.border-\[\#e0e7ff\] { border-color: #e0e7ff; }
+</style>
+    <script>/*!
+ * Chart.js - Offline bundle para La Calculadora del Químico
+ * Acepta canvas element O CanvasRenderingContext2D (igual que Chart.js real)
+ */
+(function(global, factory) {
+  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
+  typeof define === 'function' && define.amd ? define(factory) :
+  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.Chart = factory());
+})(this, function() {
+  'use strict';
+
+  function defined(v) { return v !== undefined && v !== null && !isNaN(v); }
+
+  function niceScale(min, max) {
+    if (min === max) { min -= 1; max += 1; }
+    var range = max - min;
+    var mag = Math.pow(10, Math.floor(Math.log10(range / 5)));
+    var steps = [1, 2, 2.5, 5, 10];
+    var step = mag;
+    for (var i = 0; i < steps.length; i++) {
+      if (range / (mag * steps[i]) <= 6) { step = mag * steps[i]; break; }
+    }
+    var nMin = Math.floor(min / step) * step;
+    var nMax = Math.ceil(max / step) * step;
+    var ticks = [];
+    for (var v = nMin; v <= nMax + step * 0.001; v = Math.round((v + step) * 1e10) / 1e10) {
+      ticks.push(v);
+    }
+    return { min: nMin, max: nMax, ticks: ticks };
+  }
+
+  function fmt(v) {
+    if (v === 0) return '0';
+    var a = Math.abs(v);
+    if (a >= 10000 || (a < 0.001 && a > 0)) return v.toExponential(1);
+    if (a < 1) return parseFloat(v.toFixed(4)).toString();
+    if (a < 100) return parseFloat(v.toFixed(2)).toString();
+    return Math.round(v).toString();
+  }
+
+  var Chart = function(itemOrId, config) {
+    // Resolver canvas y contexto — aceptar: string ID, canvas element, o CanvasRenderingContext2D
+    if (typeof itemOrId === 'string') {
+      this.canvas = document.getElementById(itemOrId);
+      if (this.canvas) this.ctx = this.canvas.getContext('2d');
+    } else if (itemOrId && itemOrId.canvas) {
+      // Es un CanvasRenderingContext2D — esto es lo que pasa el HTML con getContext('2d')
+      this.ctx = itemOrId;
+      this.canvas = itemOrId.canvas;
+    } else if (itemOrId instanceof HTMLCanvasElement) {
+      this.canvas = itemOrId;
+      this.ctx = itemOrId.getContext('2d');
+    } else {
+      console.error('Chart.js: argumento no reconocido', itemOrId);
+      this._ready = false;
+      return;
+    }
+
+    if (!this.canvas || !this.ctx) {
+      console.error('Chart.js: no se pudo inicializar canvas/ctx');
+      this._ready = false;
+      return;
+    }
+
+    this._ready = true;
+    this.config = config || {};
+    this.type = config.type || 'scatter';
+    this.data = config.data || { datasets: [] };
+    this.options = config.options || {};
+    this._dpr = window.devicePixelRatio || 1;
+
+    // Tamaño inicial — funciona aunque el canvas esté en pestaña oculta
+    this._w = 800;
+    this._h = 300;
+    this.canvas.width = 800;
+    this.canvas.height = 300;
+    this.canvas.style.width = '100%';
+    this.canvas.style.height = '100%';
+
+    this._bindResize();
+    this._draw();
+  };
+
+  Chart.prototype._bindResize = function() {
+    if (!this._ready) return;
+    var self = this;
+    var target = this.canvas.parentElement || this.canvas;
+    if (typeof ResizeObserver !== 'undefined') {
+      this._ro = new ResizeObserver(function() {
+        var w = target.clientWidth || target.offsetWidth || 0;
+        var h = target.clientHeight || target.offsetHeight || 0;
+        if (w > 20 && h > 20) {
+          var dpr = self._dpr;
+          self.canvas.width = Math.floor(w * dpr);
+          self.canvas.height = Math.floor(h * dpr);
+          self.canvas.style.width = w + 'px';
+          self.canvas.style.height = h + 'px';
+          self._w = w;
+          self._h = h;
+          self.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          self._draw();
+        }
+      });
+      this._ro.observe(target);
+    }
+  };
+
+  Chart.prototype.update = function() {
+    if (!this._ready) return;
+    var parent = this.canvas.parentElement;
+    if (parent) {
+      var w = parent.clientWidth || parent.offsetWidth || 0;
+      var h = parent.clientHeight || parent.offsetHeight || 0;
+      if (w > 20 && h > 20) {
+        var dpr = this._dpr;
+        this.canvas.width = Math.floor(w * dpr);
+        this.canvas.height = Math.floor(h * dpr);
+        this.canvas.style.width = w + 'px';
+        this.canvas.style.height = h + 'px';
+        this._w = w;
+        this._h = h;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+    this._draw();
+  };
+
+  Chart.prototype._draw = function() {
+    if (!this._ready) return;
+    var ctx = this.ctx;
+    var dpr = this._dpr;
+    var w = this._w;
+    var h = this._h;
+    if (!w || !h || w < 10 || h < 10) return;
+
+    var xOpts = (this.options.scales && this.options.scales.x) || {};
+    var yOpts = (this.options.scales && this.options.scales.y) || {};
+    var pad = { top: 20, right: 30, bottom: 48, left: 58 };
+    if (xOpts.title && xOpts.title.display) pad.bottom = 65;
+    if (yOpts.title && yOpts.title.display) pad.left = 72;
+
+    var pL = pad.left, pR = w - pad.right;
+    var pT = pad.top, pB = h - pad.bottom;
+    var pW = pR - pL, pH = pB - pT;
+    if (pW < 10 || pH < 10) return;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+
+    var xAll = [], yAll = [];
+    (this.data.datasets || []).forEach(function(ds) {
+      if (!ds || !ds.data) return;
+      ds.data.forEach(function(pt) {
+        if (pt && defined(pt.x) && defined(pt.y)) {
+          xAll.push(+pt.x); yAll.push(+pt.y);
+        }
+      });
+    });
+
+    var hasData = xAll.length > 0;
+    var xS = hasData ? niceScale(Math.min.apply(null,xAll), Math.max.apply(null,xAll)) : {min:0,max:10,ticks:[0,2,4,6,8,10]};
+    var yS = hasData ? niceScale(Math.min.apply(null,yAll), Math.max.apply(null,yAll)) : {min:0,max:10,ticks:[0,2,4,6,8,10]};
+
+    function px(v) { return pL + (v - xS.min) / (xS.max - xS.min) * pW; }
+    function py(v) { return pB - (v - yS.min) / (yS.max - yS.min) * pH; }
+
+    // Grid
+    ctx.strokeStyle = (xOpts.grid && xOpts.grid.color) || '#e2e8f0';
+    ctx.lineWidth = 1; ctx.setLineDash([]);
+    xS.ticks.forEach(function(v) { ctx.beginPath(); ctx.moveTo(px(v),pT); ctx.lineTo(px(v),pB); ctx.stroke(); });
+    yS.ticks.forEach(function(v) { ctx.beginPath(); ctx.moveTo(pL,py(v)); ctx.lineTo(pR,py(v)); ctx.stroke(); });
+
+    // Borde plot
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(pL, pT, pW, pH);
+
+    // Etiquetas X
+    ctx.fillStyle = '#64748b'; ctx.font = '11px Arial,sans-serif';
+    ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+    xS.ticks.forEach(function(v) { ctx.fillText(fmt(v), px(v), pB+5); });
+
+    // Etiquetas Y
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    yS.ticks.forEach(function(v) { ctx.fillText(fmt(v), pL-5, py(v)); });
+
+    // Título eje X
+    if (xOpts.title && xOpts.title.display && xOpts.title.text) {
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 11px Arial,sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillText(xOpts.title.text, pL + pW/2, h - 4);
+    }
+
+    // Título eje Y
+    if (yOpts.title && yOpts.title.display && yOpts.title.text) {
+      ctx.save();
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 11px Arial,sans-serif';
+      ctx.translate(13, pT + pH/2);
+      ctx.rotate(-Math.PI/2);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.fillText(yOpts.title.text, 0, 0);
+      ctx.restore();
+    }
+
+    // Clip y datasets
+    ctx.save();
+    ctx.beginPath(); ctx.rect(pL, pT, pW, pH); ctx.clip();
+
+    var self = this;
+    (this.data.datasets || []).forEach(function(ds) {
+      if (!ds || !ds.data || ds.data.length === 0) return;
+      var dsType = ds.type || self.type;
+      var pts = ds.data.filter(function(p) { return p && defined(p.x) && defined(p.y); });
+      if (pts.length === 0) return;
+
+      if (dsType === 'line') {
+        ctx.strokeStyle = ds.borderColor || '#f59e0b';
+        ctx.lineWidth = ds.borderWidth !== undefined ? ds.borderWidth : 2;
+        ctx.setLineDash(ds.borderDash || []);
+        ctx.beginPath();
+        pts.forEach(function(p, i) {
+          if (i === 0) ctx.moveTo(px(+p.x), py(+p.y));
+          else ctx.lineTo(px(+p.x), py(+p.y));
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else {
+        var r = ds.pointRadius !== undefined ? ds.pointRadius : 5;
+        ctx.fillStyle = ds.backgroundColor || '#6366f1';
+        pts.forEach(function(p) {
+          ctx.beginPath(); ctx.arc(px(+p.x), py(+p.y), r, 0, Math.PI*2); ctx.fill();
+        });
+      }
+    });
+
+    ctx.restore();
+
+    // Leyenda
+    var legX = pR - 4, legY = pT + 14;
+    (this.data.datasets || []).forEach(function(ds) {
+      if (!ds || !ds.label) return;
+      var dsType = ds.type || self.type;
+      var color = dsType === 'line' ? (ds.borderColor||'#f59e0b') : (ds.backgroundColor||'#6366f1');
+      ctx.fillStyle = '#334155'; ctx.font = '10px Arial,sans-serif';
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(ds.label, legX - 20, legY);
+      if (dsType === 'line') {
+        ctx.strokeStyle = color; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(legX-18, legY); ctx.lineTo(legX-5, legY); ctx.stroke();
+      } else {
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(legX-11, legY, 4, 0, Math.PI*2); ctx.fill();
+      }
+      legY += 16;
+    });
+  };
+
+  Chart.prototype.destroy = function() {
+    if (this._ro) this._ro.disconnect();
+  };
+
+  Chart.register = function() {};
+  Chart.defaults = { responsive: true, maintainAspectRatio: true };
+
+  return Chart;
+});
+</script>
+    <style>
+        /* Google Fonts removed */
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        input, select, textarea, button {
+            font-size: 16px !important; 
+        }
+
+        .excel-table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+        }
+        
+        .excel-table th, .excel-table td {
+            border: 1px solid #cbd5e1 !important;
+            padding: 0;
+        }
+
+        .excel-table input {
+            width: 100%;
+            padding: 12px 6px; 
+            border: none;
+            outline: none;
+            background: transparent;
+            text-align: center;
+        }
+
+        .tab-active {
+            background-color: #4f46e5;
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .chart-container {
+            position: relative;
+            height: 280px;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .nav-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            background: white;
+            border-radius: 1rem;
+            padding: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .nav-scroll-btn {
+            background: #4f46e5;
+            color: white;
+            border-radius: 0.75rem;
+            width: 36px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        
+        #tab-nav {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 4px;
+            width: 100%;
+            margin: 0 4px;
+        }
+
+        /* --- CALCULADORA CIENTÍFICA ESTILO CASIO --- */
+        .casio-shell {
+            background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 1.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            border: 1px solid #334155;
+            max-width: 26rem;
+            margin: 0 auto;
+        }
+        .casio-brand-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding: 0 0.25rem;
+        }
+        .casio-lcd {
+            background: linear-gradient(180deg, #d7e3d4 0%, #c7d6c3 100%);
+            border: 3px solid #090d16;
+            border-radius: 0.85rem;
+            padding: 0.75rem 0.9rem;
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.22);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            color: #0f1f14;
+            margin-bottom: 0.9rem;
+        }
+        .casio-lcd-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            min-height: 16px;
+            margin-bottom: 4px;
+            color: #263d2d;
+        }
+        .casio-badge {
+            padding: 1px 5px;
+            border-radius: 3px;
+            background: #1e293b;
+            color: #facc15;
+            font-size: 9px;
+            font-weight: 900;
+        }
+        .casio-lcd-expr {
+            font-size: 0.95rem;
+            font-weight: 600;
+            min-height: 1.45rem;
+            overflow-x: auto;
+            white-space: nowrap;
+            text-align: left;
+            color: #1f3325;
+        }
+        .casio-lcd-res {
+            font-size: 1.85rem;
+            font-weight: 900;
+            line-height: 1.2;
+            min-height: 2.25rem;
+            text-align: right;
+            overflow-x: auto;
+            white-space: nowrap;
+            letter-spacing: -0.03em;
+        }
+        .casio-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.45rem;
+        }
+        .casio-key {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.65rem;
+            padding: 0.55rem 0.2rem;
+            min-height: 46px;
+            font-weight: 800;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.08s ease, filter 0.12s ease;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .casio-key:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+        }
+        .casio-key-sci {
+            background: #334155;
+            color: #f8fafc;
+            font-size: 13px !important;
+            min-height: 42px;
+        }
+        .casio-key-num {
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 17px !important;
+            box-shadow: 0 3px 0 #94a3b8;
+        }
+        .casio-key-op {
+            background: #475569;
+            color: #ffffff;
+            font-size: 17px !important;
+        }
+        .casio-key-shift {
+            background: #f59e0b;
+            color: #0f172a;
+            font-size: 11px !important;
+            letter-spacing: 0.04em;
+        }
+        .casio-key-shift.is-active {
+            background: #fde047;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.65), 0 2px 0 rgba(0,0,0,0.35);
+        }
+        .casio-key-del {
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 12px !important;
+        }
+        .casio-key-ac {
+            background: #b91c1c;
+            color: #ffffff;
+            font-size: 12px !important;
+        }
+        .casio-key-eq {
+            background: #4f46e5;
+            color: #ffffff;
+            font-size: 19px !important;
+        }
+        .casio-shift-lbl {
+            font-size: 9px;
+            font-weight: 800;
+            color: #fbbf24;
+            line-height: 1;
+            margin-bottom: 2px;
+            letter-spacing: -0.02em;
+        }
+        .casio-main-lbl {
+            line-height: 1.1;
+        }
+        .casio-copy-btn {
+            background: rgba(15, 31, 20, 0.12);
+            color: #1f3325;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 10px !important;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-12 text-slate-900">
+
+    <div class="max-w-7xl mx-auto px-3 py-4 md:px-6 text-center md:text-left">
+        <header class="mb-6">
+            <h1 class="text-3xl md:text-4xl font-black text-slate-900 leading-tight tracking-tight">La Calculadora del Químico</h1>
+            <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest mt-1 opacity-70 italic">App Multitareas Analítica</p>
+            
+            <div class="mt-6 nav-container border border-slate-200 sticky top-2 z-50">
+                <button onclick="scrollTabs(-180)" class="nav-scroll-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                
+                <nav id="tab-nav" class="scrollbar-hide">
+                    <button onclick="switchTab('basic')" id="btn-tab-basic" class="px-5 py-3 rounded-xl font-bold transition-all tab-active whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Calculadora</button>
+                    <button onclick="switchTab('data')" id="btn-tab-data" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Regresión Curvas</button>
+                    <button onclick="switchTab('interpolation')" id="btn-tab-interp" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Interpolar</button>
+                    <button onclick="switchTab('statistics')" id="btn-tab-stats" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Estadística Básica</button>
+                    <button onclick="switchTab('chromatography')" id="btn-tab-chrom" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Cromatografía</button>
+                    <button onclick="switchTab('uniformity')" id="btn-tab-uniformity" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Uniformidad USP</button>
+                    <button onclick="switchTab('solutions')" id="btn-tab-sol" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Soluciones</button>
+                    <button onclick="switchTab('dilutions')" id="btn-tab-dilutions" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Diluciones</button>
+                    <button onclick="switchTab('lodloq')" id="btn-tab-lodloq" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">LOD / LOQ</button>
+                </nav>
+
+                <button onclick="scrollTabs(180)" class="nav-scroll-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- MÓDULOS -->
+        
+        <!-- MÓDULO: CALCULADORA CIENTÍFICA ESTILO CASIO -->
+        <main id="tab-basic" class="fade-in">
+            <div class="casio-shell">
+                <div class="casio-brand-bar">
+                    <div>
+                        <span style="color:#f8fafc;font-weight:900;font-size:13px;letter-spacing:0.14em;">CHEM-CASIO</span>
+                        <span style="color:#94a3b8;font-size:10px;font-weight:700;margin-left:6px;font-style:italic;">fx-Q991</span>
+                    </div>
+                    <div style="background:#0f172a;border:1px solid #334155;border-radius:4px;padding:2px 8px;display:flex;gap:4px;align-items:center;">
+                        <span style="width:28px;height:10px;background:linear-gradient(90deg,#1e1b4b,#312e81);border-radius:2px;display:inline-block;"></span>
+                        <span style="color:#64748b;font-size:8px;font-weight:800;letter-spacing:0.08em;">SCI</span>
+                    </div>
+                </div>
+
+                <!-- PANTALLA LCD DUAL -->
+                <div class="casio-lcd">
+                    <div class="casio-lcd-status">
+                        <div style="display:flex;gap:6px;align-items:center;">
+                            <span id="calc-shift-badge" class="casio-badge" style="display:none;">SHIFT</span>
+                            <span>MATH</span>
+                            <span id="calc-ans-indicator" style="opacity:0.65;">ANS=0</span>
+                        </div>
+                        <button type="button" onclick="calcCopyResult()" id="calc-copy-btn" class="casio-copy-btn" title="Copiar resultado">COPIAR</button>
+                    </div>
+                    <div id="calc-expr-line" class="casio-lcd-expr scrollbar-hide">0</div>
+                    <div id="calc-display" class="casio-lcd-res scrollbar-hide">0</div>
+                </div>
+
+                <!-- TECLADO CIENTÍFICO (2 FILAS) -->
+                <div class="casio-grid" style="margin-bottom:0.6rem;">
+                    <button type="button" id="btn-shift" onclick="toggleShift()" class="casio-key casio-key-shift">
+                        <span class="casio-main-lbl">SHIFT</span>
+                    </button>
+                    <button type="button" onclick="calcShiftAction('log(', '10^(')" class="casio-key casio-key-sci">
+                        <span class="casio-shift-lbl">10ˣ</span>
+                        <span class="casio-main-lbl">log</span>
+                    </button>
+                    <button type="button" onclick="calcShiftAction('ln(', 'e^(')" class="casio-key casio-key-sci">
+                        <span class="casio-shift-lbl">eˣ</span>
+                        <span class="casio-main-lbl">ln</span>
+                    </button>
+                    <button type="button" onclick="calcShiftAction('√(', '³√(')" class="casio-key casio-key-sci">
+                        <span class="casio-shift-lbl">³√</span>
+                        <span class="casio-main-lbl">√</span>
+                    </button>
+                    <button type="button" onclick="calcShiftAction('^', '^(1/')" class="casio-key casio-key-sci">
+                        <span class="casio-shift-lbl">ʸ√x</span>
+                        <span class="casio-main-lbl">xʸ</span>
+                    </button>
+
+                    <button type="button" onclick="calcShiftAction('^2', '^3')" class="casio-key casio-key-sci">
+                        <span class="casio-shift-lbl">x³</span>
+                        <span class="casio-main-lbl">x²</span>
+                    </button>
+                    <button type="button" onclick="calcShiftAction('^(-1)', 'abs(')" class="casio-key casio-key-sci">
+                        <span class="casio-shift-lbl">|x|</span>
+                        <span class="casio-main-lbl">x⁻¹</span>
+                    </button>
+                    <button type="button" onclick="calcInsert('(')" class="casio-key casio-key-sci">
+                        <span class="casio-main-lbl">(</span>
+                    </button>
+                    <button type="button" onclick="calcInsert(')')" class="casio-key casio-key-sci">
+                        <span class="casio-main-lbl">)</span>
+                    </button>
+                    <button type="button" onclick="calcShiftAction('π', 'e')" class="casio-key casio-key-sci">
+                        <span class="casio-shift-lbl">e</span>
+                        <span class="casio-main-lbl">π</span>
+                    </button>
+                </div>
+
+                <!-- TECLADO NUMÉRICO Y OPERADORES (4 FILAS) -->
+                <div class="casio-grid">
+                    <button type="button" onclick="calcInsert('7')" class="casio-key casio-key-num">7</button>
+                    <button type="button" onclick="calcInsert('8')" class="casio-key casio-key-num">8</button>
+                    <button type="button" onclick="calcInsert('9')" class="casio-key casio-key-num">9</button>
+                    <button type="button" onclick="calcDelete()" class="casio-key casio-key-del">DEL</button>
+                    <button type="button" onclick="calcClear()" class="casio-key casio-key-ac">AC</button>
+
+                    <button type="button" onclick="calcInsert('4')" class="casio-key casio-key-num">4</button>
+                    <button type="button" onclick="calcInsert('5')" class="casio-key casio-key-num">5</button>
+                    <button type="button" onclick="calcInsert('6')" class="casio-key casio-key-num">6</button>
+                    <button type="button" onclick="calcInsert('×')" class="casio-key casio-key-op">×</button>
+                    <button type="button" onclick="calcInsert('÷')" class="casio-key casio-key-op">÷</button>
+
+                    <button type="button" onclick="calcInsert('1')" class="casio-key casio-key-num">1</button>
+                    <button type="button" onclick="calcInsert('2')" class="casio-key casio-key-num">2</button>
+                    <button type="button" onclick="calcInsert('3')" class="casio-key casio-key-num">3</button>
+                    <button type="button" onclick="calcInsert('+')" class="casio-key casio-key-op">+</button>
+                    <button type="button" onclick="calcInsert('−')" class="casio-key casio-key-op">−</button>
+
+                    <button type="button" onclick="calcInsert('0')" class="casio-key casio-key-num">0</button>
+                    <button type="button" onclick="calcInsert('.')" class="casio-key casio-key-num">.</button>
+                    <button type="button" onclick="calcExp10()" class="casio-key casio-key-num" style="font-size:13px !important;">×10ˣ</button>
+                    <button type="button" onclick="calcInsert('Ans')" class="casio-key casio-key-op" style="font-size:13px !important;">Ans</button>
+                    <button type="button" onclick="calcResult()" class="casio-key casio-key-eq">=</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- MÓDULO: REGRESIÓN -->
+        <section id="tab-data" class="hidden fade-in space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden text-center">
+                        <div class="p-4 bg-slate-50 border-b flex justify-between items-center text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                            <span>Datos Curva</span>
+                            <div class="flex gap-2">
+                                <button onclick="addRow()" class="bg-indigo-600 text-white w-9 h-9 rounded-xl flex items-center justify-center shadow-md active:scale-95 transition-all"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" /></svg></button>
+                                <button onclick="clearTable()" class="bg-white border text-red-500 w-9 h-9 rounded-xl flex items-center justify-center transition-all"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg></button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto scrollbar-hide">
+                            <table class="excel-table text-center">
+                                <thead class="bg-slate-100 text-[9px] font-black text-slate-500 uppercase text-center">
+                                    <tr><th class="w-10 py-3 border-r">#</th><th>X</th><th>Y</th><th class="w-10"></th></tr>
+                                </thead>
+                                <tbody id="dataTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="p-3 bg-slate-50 text-center border-t border-slate-200">
+                            <button onclick="loadDemoData()" class="text-[9px] font-black text-indigo-600 uppercase tracking-widest hover:underline">Cargar Datos Ejemplo</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center text-slate-800">
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-indigo-500 shadow-sm"><span class="text-[8px] font-black text-slate-400 uppercase">R² Det.</span><div id="r2Res" class="text-xl font-black">0.0000</div></div>
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-blue-500 shadow-sm"><span class="text-[8px] font-black text-slate-400 uppercase">Pearson r</span><div id="rRes" class="text-xl font-black">0.0000</div></div>
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-amber-500 shadow-sm"><span class="text-[8px] font-black text-slate-400 uppercase">Pendiente (m)</span><div id="slopeRes" class="text-xl font-black">0.0000</div></div>
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-emerald-500 shadow-sm"><span class="text-[8px] font-black text-slate-400 uppercase">Intersep. (b)</span><div id="interceptRes" class="text-xl font-black">0.0000</div></div>
+                    </div>
+                    <div class="bg-white p-2 rounded-3xl border border-slate-200 chart-container shadow-sm"><canvas id="regressionChart"></canvas></div>
+                    <div id="equationDisplay" class="bg-slate-900 text-white p-4 rounded-2xl text-center font-mono font-bold text-sm tracking-tight shadow-xl">y = 0.0000x + 0.0000</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO: INTERPOLAR -->
+        <section id="tab-interpolation" class="hidden fade-in space-y-4 text-center">
+            <div id="interpEquationInfo" class="bg-indigo-50 p-4 rounded-2xl font-bold text-indigo-700 border border-indigo-200 text-xs italic shadow-sm italic">Cargue datos en Regresión primero</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest font-mono">f(x) → Hallar Y</h3>
+                    <input type="number" id="interpInputX" oninput="calculateXtoY()" class="w-full p-4 bg-slate-50 border rounded-2xl text-3xl font-black text-center text-indigo-600 outline-none" placeholder="Valor X">
+                    <div class="bg-indigo-600 p-8 rounded-3xl text-white shadow-lg"><div id="interpResultY" class="text-5xl font-black tracking-tighter">--</div><span class="text-[9px] uppercase font-bold opacity-70">Resultado Eje Y</span></div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest font-mono">f⁻¹(y) → Hallar X</h3>
+                    <input type="number" id="interpInputY" oninput="calculateYtoX()" class="w-full p-4 bg-slate-50 border rounded-2xl text-3xl font-black text-center text-amber-600 outline-none" placeholder="Valor Y">
+                    <div class="bg-amber-500 p-8 rounded-3xl text-white shadow-lg"><div id="interpResultX" class="text-5xl font-black tracking-tighter">--</div><span class="text-[9px] uppercase font-bold opacity-70">Resultado Eje X</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO: ESTADÍSTICA BÁSICA -->
+        <section id="tab-statistics" class="hidden fade-in space-y-4 text-center">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden text-center">
+                <div class="p-4 flex justify-between items-center bg-slate-50 border-b"><span class="text-[9px] font-black uppercase text-slate-500 tracking-widest">Serie Estadística</span><button onclick="addStatRow()" class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-[10px] font-black uppercase shadow-lg transition-all">Añadir Valor</button></div>
+                <div class="max-h-64 overflow-y-auto scrollbar-hide text-center"><table class="excel-table text-center"><tbody id="statsTableBody"></tbody></table></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm"><span class="text-[8px] font-bold text-slate-400 uppercase">Media (x̄)</span><div id="statMean" class="text-3xl font-black text-indigo-600">0.00</div></div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm"><span class="text-[8px] font-bold text-slate-400 uppercase">Desv. (s)</span><div id="statStdDev" class="text-3xl font-black text-slate-800">0.00</div></div>
+                <div class="col-span-2 bg-slate-900 p-10 rounded-[3rem] text-white text-center shadow-2xl border-t-8 border-indigo-500"><span class="text-[10px] font-bold uppercase opacity-30 tracking-[0.4em] block mb-2 tracking-widest text-center">Coef. Variación (CV%)</span><div id="statCV" class="text-7xl font-black tracking-tighter">0.0%</div></div>
+            </div>
+        </section>
+
+        <!-- MÓDULO: CROMATOGRAFÍA -->
+        <section id="tab-chromatography" class="hidden fade-in space-y-4">
+            <div class="flex bg-slate-200/50 p-1 rounded-2xl gap-1 mb-4">
+                <button id="btn-chrom-samples" onclick="switchChromSubTab('samples')" class="flex-1 py-3 rounded-xl font-bold text-[10px] uppercase sub-tab-active shadow-sm transition-all">Muestras</button>
+                <button id="btn-chrom-repro" onclick="switchChromSubTab('repro')" class="flex-1 py-3 rounded-xl font-bold text-[10px] uppercase bg-white text-slate-400 shadow-sm transition-all">Reprod.</button>
+            </div>
+            
+            <div id="chrom-sub-samples" class="space-y-4">
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 grid grid-cols-2 gap-3 shadow-sm text-center">
+                    <div class="space-y-1"><label class="text-[9px] font-bold text-slate-400 uppercase">Área Std</label><input type="number" id="chromSampleAreaStd" oninput="calculateChromSamples()" class="w-full p-4 bg-slate-50 rounded-xl font-black text-center border-none shadow-inner"></div>
+                    <div class="space-y-1"><label class="text-[9px] font-bold text-slate-400 uppercase">Conc Std</label><input type="number" id="chromSampleConcStd" oninput="calculateChromSamples()" class="w-full p-4 bg-slate-50 rounded-xl font-black text-center border-none shadow-inner"></div>
+                </div>
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+                    <table class="excel-table text-center">
+                        <thead class="bg-slate-50 text-[8px] font-black text-slate-400 uppercase">
+                            <tr><th class="w-10 py-3 border-r">#</th><th class="w-24">Área Muestra</th><th class="w-24">Conc Muestra</th><th class="bg-indigo-50 text-indigo-600">% Pureza</th><th class="w-10"></th></tr>
+                        </thead>
+                        <tbody id="chromSampleTableBody"></tbody>
+                    </table>
+                    <button onclick="addChromSampleRow()" class="w-full py-4 bg-slate-50 text-indigo-600 text-[10px] font-black uppercase border-t active:bg-indigo-100 transition-colors tracking-widest">Añadir Nueva Muestra</button>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white p-4 rounded-2xl border text-center shadow-sm"><span class="text-[8px] font-bold text-slate-400 uppercase">Promedio %</span><div id="chromMeanResult" class="text-xl font-black text-indigo-600">0.00%</div></div>
+                    <div class="bg-indigo-600 p-4 rounded-2xl text-white text-center shadow-lg"><span class="text-[8px] font-bold uppercase opacity-60">CV %</span><div id="chromCVResult" class="text-xl font-black">0.00%</div></div>
+                </div>
+            </div>
+
+            <div id="chrom-sub-repro" class="hidden space-y-4">
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6 text-center">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-[9px] uppercase font-bold text-indigo-500">Estándar 1</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="number" id="chromArea1" oninput="calculateChromRepro()" placeholder="Área" class="w-full p-4 bg-slate-50 border rounded-2xl font-black text-center outline-none">
+                                <input type="number" id="chromConc1" oninput="calculateChromRepro()" placeholder="Conc" class="w-full p-4 bg-slate-50 border rounded-2xl font-black text-center outline-none">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[9px] uppercase font-bold text-amber-500">Estándar 2</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="number" id="chromArea2" oninput="calculateChromRepro()" placeholder="Área" class="w-full p-4 bg-slate-50 border rounded-2xl font-black text-center outline-none">
+                                <input type="number" id="chromConc2" oninput="calculateChromRepro()" placeholder="Conc" class="w-full p-4 bg-slate-50 border rounded-2xl font-black text-center outline-none">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-indigo-600 p-12 rounded-[3rem] text-white text-center shadow-2xl">
+                        <div id="chromResult" class="text-7xl font-black tracking-tighter">--</div>
+                        <p class="text-[10px] font-black uppercase mt-3 opacity-60 tracking-[0.2em]">Reproducibilidad (%)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO: UNIFORMIDAD DE CONTENIDO (USP <905>) -->
+        <section id="tab-uniformity" class="hidden fade-in space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-1 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4 text-center">
+                    <h3 class="text-[10px] font-black text-indigo-600 uppercase tracking-widest">Referencia del Estándar</h3>
+                    <div class="space-y-4 text-center">
+                        <div>
+                            <label class="text-[9px] font-bold text-slate-400 uppercase">Área Estándar</label>
+                            <input type="number" id="ucStdArea" oninput="calculateUniformity()" class="w-full p-4 bg-slate-50 border rounded-2xl text-center font-black text-xl outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[9px] font-bold text-slate-400 uppercase">Concentración Estándar</label>
+                            <input type="number" id="ucStdConc" oninput="calculateUniformity()" class="w-full p-4 bg-slate-50 border rounded-2xl text-center font-black text-xl outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
+                        <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Unidades USP (n=10)</span>
+                        <button onclick="fillUCDemo()" class="text-[9px] font-bold text-indigo-600 px-3 py-1 rounded-lg border">Ejemplo</button>
+                    </div>
+                    <table class="excel-table text-center">
+                        <thead class="bg-slate-100 text-[9px] font-black uppercase">
+                            <tr><th class="w-10 py-3">#</th><th>Área Muestra</th><th>Conc. Muestra</th><th class="bg-indigo-50 text-indigo-600">% Valor</th></tr>
+                        </thead>
+                        <tbody id="ucTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+                <div class="bg-white p-5 rounded-3xl border shadow-sm">
+                    <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Media</span>
+                    <div id="ucMean" class="text-2xl font-black text-indigo-600">0.00%</div>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border shadow-sm">
+                    <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Desviación</span>
+                    <div id="ucSD" class="text-2xl font-black text-slate-800">0.000</div>
+                </div>
+                <div class="bg-slate-900 p-6 rounded-[2.5rem] md:col-span-2 text-white shadow-2xl border-t-8 border-indigo-500">
+                    <span class="text-[10px] font-black uppercase opacity-40 tracking-[0.3em] mb-1">Valor Aceptación (VA)</span>
+                    <div id="ucVA" class="text-6xl font-black tracking-tighter">0.00</div>
+                    <div id="ucStatus" class="text-[10px] font-bold uppercase mt-2">--</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO: SOLUCIONES -->
+        <section id="tab-solutions" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-[2.5rem] shadow-xl border border-slate-200 p-6 md:p-10 space-y-8 text-center">
+                <div class="flex bg-slate-100 p-1.5 rounded-2xl gap-1">
+                    <button id="btn-sol-solid" onclick="setReagentType('solid')" class="flex-1 py-4 rounded-xl text-[11px] font-black transition-all bg-indigo-600 text-white shadow-lg">SÓLIDO</button>
+                    <button id="btn-sol-liquid" onclick="setReagentType('liquid')" class="flex-1 py-4 rounded-xl text-[11px] font-black transition-all text-slate-400 uppercase">LÍQUIDO</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-center">
+                    <div><label class="text-[10px] font-black text-slate-500 uppercase">Peso Molecular</label><input type="number" id="solMW" oninput="calculateSolution()" placeholder="g/mol" class="w-full px-4 py-4 bg-slate-50 border rounded-2xl text-xl font-bold text-center"></div>
+                    <div><label class="text-[10px] font-black text-slate-500 uppercase">Pureza (%)</label><input type="number" id="solPurity" oninput="calculateSolution()" placeholder="%" class="w-full px-4 py-4 bg-slate-50 border rounded-2xl text-xl font-bold text-center"></div>
+                    <div><label class="text-[10px] font-black text-slate-500 uppercase">Vol Final (mL)</label><input type="number" id="solVol" oninput="calculateSolution()" placeholder="mL" class="w-full px-4 py-4 bg-slate-50 border rounded-2xl text-xl font-bold text-center"></div>
+                    <div>
+                        <label class="text-[10px] font-black text-indigo-500 uppercase">Concentración</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="number" id="solConc" oninput="calculateSolution()" placeholder="Val" class="col-span-2 px-4 py-4 bg-white border-2 border-indigo-100 rounded-2xl text-xl font-bold text-center">
+                            <select id="solType" onchange="toggleSolFields(); calculateSolution();" class="bg-slate-200 rounded-2xl font-black text-xs text-center"><option value="m">M</option><option value="n">N</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div id="fieldValence" class="hidden space-y-1"><label class="text-[10px] font-black text-amber-600 uppercase">Valencia / #H+</label><input type="number" id="solValence" oninput="calculateSolution()" class="w-full px-4 py-4 bg-amber-50 border-2 border-amber-200 rounded-2xl text-xl font-bold text-center"></div>
+                <div id="fieldDensity" class="hidden space-y-1"><label class="text-[10px] font-black text-blue-600 uppercase">Densidad (g/mL)</label><input type="number" id="solDensity" oninput="calculateSolution()" class="w-full px-4 py-4 bg-blue-50 border-2 border-blue-200 rounded-2xl text-xl font-bold text-center"></div>
+                <div class="bg-indigo-600 rounded-[3rem] p-10 text-white shadow-2xl">
+                    <span class="text-[11px] font-black uppercase opacity-50 block tracking-widest">Carga Necesaria</span>
+                    <div id="solResultVal" class="text-7xl font-black tracking-tighter">--</div>
+                    <div id="solResultUnit" class="text-[10px] font-black uppercase opacity-80 mt-2">Complete los parámetros</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO: DILUCIONES -->
+        <section id="tab-dilutions" class="hidden fade-in space-y-4 text-center">
+            <div class="bg-white p-8 rounded-[3rem] border border-slate-200 shadow-sm space-y-8">
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="text-[10px] font-black text-slate-400 uppercase">C₁ (Stock)</label><input type="number" id="dilutionC1" oninput="calculateDilution()" class="w-full p-5 bg-slate-50 rounded-2xl font-black text-2xl text-center border outline-none"></div>
+                    <div><label class="text-[10px] font-black text-slate-400 uppercase">C₂ (Deseada)</label><input type="number" id="dilutionC2" oninput="calculateDilution()" class="w-full p-5 bg-slate-50 rounded-2xl font-black text-2xl text-center border outline-none"></div>
+                    <div class="col-span-2"><label class="text-[10px] font-black text-slate-400 uppercase">V₂ (Vol Final)</label><input type="number" id="dilutionV2" oninput="calculateDilution()" class="w-full p-5 bg-slate-50 rounded-2xl font-black text-2xl text-center border outline-none"></div>
+                </div>
+                <div class="bg-slate-900 rounded-[3rem] p-12 text-white text-center shadow-2xl"><span class="text-[10px] font-black opacity-30 uppercase block mb-3 italic">Volumen a tomar (V₁)</span><div id="dilutionV1Result" class="text-7xl font-black tracking-tighter">--</div></div>
+            </div>
+        </section>
+
+        <!-- MÓDULO: LOD/LOQ -->
+        <section id="tab-lodloq" class="hidden fade-in space-y-4 text-center">
+            <div class="grid grid-cols-1 gap-4">
+                <div class="bg-white p-8 rounded-3xl border shadow-sm grid grid-cols-1 gap-5">
+                    <input type="number" id="lodSigma" oninput="calculateLODLOQ()" placeholder="Ruido Blanco (σ)" class="w-full p-5 bg-slate-50 rounded-3xl font-black text-2xl border text-center">
+                    <input type="number" id="lodSlope" oninput="calculateLODLOQ()" placeholder="Pendiente (m)" class="w-full p-5 bg-slate-50 rounded-3xl font-black text-2xl border text-center">
+                </div>
+                <div class="bg-indigo-600 p-10 rounded-[3rem] text-white shadow-xl"><span class="text-[10px] font-black opacity-60 uppercase block">LOD (Detección)</span><div id="lodResultVal" class="text-6xl font-black tracking-tighter">--</div></div>
+                <div class="bg-white p-10 rounded-[3rem] text-indigo-600 border-4 border-indigo-100 shadow-lg"><span class="text-[10px] font-black text-slate-400 uppercase block">LOQ (Cuantificación)</span><div id="loqResultVal" class="text-6xl font-black tracking-tighter">--</div></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- NAVEGACIÓN ---
+        const nav = document.getElementById('tab-nav');
+        function scrollTabs(val) { nav.scrollBy({ left: val, behavior: 'smooth' }); }
+
+        // --- GESTIÓN GLOBAL ---
+        let regRows = 0, statRows = 0, currentReagentType = 'solid';
+        let regModel = { m: 0, b: 0, hasData: false };
+        let chartInstance = null;
+
+        function switchTab(tab) {
+            // IDs de los contenedores de secciones
+            const list = ['tab-basic', 'tab-data', 'tab-interpolation', 'tab-statistics', 'tab-chromatography', 'tab-uniformity', 'tab-solutions', 'tab-dilutions', 'tab-lodloq'];
+            // IDs de los botones de navegación
+            const btns = ['btn-tab-basic', 'btn-tab-data', 'btn-tab-interp', 'btn-tab-stats', 'btn-tab-chrom', 'btn-tab-uniformity', 'btn-tab-sol', 'btn-tab-dilutions', 'btn-tab-lodloq'];
+            
+            // Ocultar todas las secciones y resetear estilos de botones
+            list.forEach(t => {
+                const el = document.getElementById(t);
+                if(el) el.classList.add('hidden');
+            });
+            btns.forEach(b => { 
+                const el = document.getElementById(b);
+                if(el) {
+                    el.classList.remove('tab-active'); 
+                    el.classList.add('text-slate-400');
+                }
+            });
+            
+            // Mostrar la sección seleccionada y activar botón
+            const map = { 
+                basic: 'tab-basic', data: 'tab-data', interpolation: 'tab-interpolation', 
+                statistics: 'tab-statistics', chromatography: 'tab-chromatography', 
+                uniformity: 'tab-uniformity', solutions: 'tab-solutions', 
+                dilutions: 'tab-dilutions', lodloq: 'tab-lodloq' 
+            };
+            const btnMap = { 
+                basic: 'btn-tab-basic', data: 'btn-tab-data', interpolation: 'btn-tab-interp', 
+                statistics: 'btn-tab-stats', chromatography: 'btn-tab-chrom', 
+                uniformity: 'btn-tab-uniformity', solutions: 'btn-tab-sol', 
+                dilutions: 'btn-tab-dilutions', lodloq: 'btn-tab-lodloq' 
+            };
+            
+            const targetSection = document.getElementById(map[tab]);
+            const targetBtn = document.getElementById(btnMap[tab]);
+            
+            if(targetSection) targetSection.classList.remove('hidden');
+            if(targetBtn) {
+                targetBtn.classList.add('tab-active');
+                targetBtn.classList.remove('text-slate-400');
+            }
+            
+            if(tab === 'interpolation') syncInterpolation();
+            if(tab === 'data' && chartInstance) { setTimeout(function(){ chartInstance.update(); }, 80); }
+        }
+
+        // --- CALCULADORA CIENTÍFICA ESTILO CASIO ---
+        let calcExpr = "";
+        let calcLastAns = 0;
+        let calcJustEvaluated = false;
+        let calcShiftActive = false;
+
+        function toggleShift(force) {
+            calcShiftActive = typeof force === 'boolean' ? force : !calcShiftActive;
+            const btn = document.getElementById('btn-shift');
+            const badge = document.getElementById('calc-shift-badge');
+            if (btn) btn.classList.toggle('is-active', calcShiftActive);
+            if (badge) badge.style.display = calcShiftActive ? 'inline-block' : 'none';
+        }
+
+        function calcShiftAction(primaryToken, shiftToken) {
+            const token = calcShiftActive ? shiftToken : primaryToken;
+            if (calcShiftActive) toggleShift(false);
+            calcInsert(token);
+        }
+
+        function calcInsert(token) {
+            const binaryOps = ['+', '−', '×', '÷', '^', '^2', '^3', '^(-1)', '^(1/'];
+            if (calcJustEvaluated) {
+                if (binaryOps.includes(token)) {
+                    calcExpr = 'Ans';
+                } else {
+                    calcExpr = '';
+                }
+                calcJustEvaluated = false;
+            }
+            if (calcExpr === '' && (token === '×' || token === '÷' || token === '^' || token === '^2' || token === '^3' || token === '^(-1)' || token === '^(1/')) {
+                calcExpr = 'Ans';
+            }
+            calcExpr += token;
+            updateCalcUI();
+        }
+
+        function calcExp10() {
+            if (calcJustEvaluated) {
+                calcExpr = 'Ans×10^';
+                calcJustEvaluated = false;
+            } else if (calcExpr === '' || /[+\-−×÷(^]$/.test(calcExpr)) {
+                calcExpr += '10^';
+            } else {
+                calcExpr += '×10^';
+            }
+            updateCalcUI();
+        }
+
+        function calcClear() {
+            calcExpr = "";
+            calcJustEvaluated = false;
+            toggleShift(false);
+            document.getElementById('calc-expr-line').innerText = "0";
+            document.getElementById('calc-display').innerText = "0";
+        }
+
+        function calcDelete() {
+            if (calcJustEvaluated) {
+                calcJustEvaluated = false;
+            }
+            const multiTokens = ['^(1/', '^(-1)', '10^(', 'abs(', 'log(', '³√(', 'ln(', '√(', 'e^(', 'Ans', '×10^', '^2', '^3'];
+            for (const tok of multiTokens) {
+                if (calcExpr.endsWith(tok)) {
+                    calcExpr = calcExpr.slice(0, -tok.length);
+                    updateCalcUI();
+                    return;
+                }
+            }
+            calcExpr = calcExpr.slice(0, -1);
+            updateCalcUI();
+        }
+
+        function formatCasioNumber(num) {
+            if (!Number.isFinite(num)) return "Math Error";
+            if (Object.is(num, -0) || Math.abs(num) < 1e-15) return "0";
+            const clean = parseFloat(num.toPrecision(12));
+            const absVal = Math.abs(clean);
+            if (absVal >= 1e10 || (absVal > 0 && absVal < 1e-6)) {
+                const expStr = clean.toExponential(8);
+                const [mantissa, exp] = expStr.split('e');
+                const trimmedMantissa = parseFloat(mantissa).toString();
+                const expNum = parseInt(exp, 10);
+                return `${trimmedMantissa}×10^(${expNum})`;
+            }
+            return clean.toString();
+        }
+
+        function evalCasioExpression(rawExpr) {
+            let expr = rawExpr.trim();
+            if (!expr) return 0;
+
+            // Auto-cerrar paréntesis abiertos (estilo Casio)
+            const openParens = (expr.match(/\(/g) || []).length;
+            const closeParens = (expr.match(/\)/g) || []).length;
+            if (openParens > closeParens) {
+                expr += ')'.repeat(openParens - closeParens);
+            }
+
+            // Reemplazar símbolos visuales por tokens internos
+            expr = expr
+                .replace(/×/g, '*')
+                .replace(/÷/g, '/')
+                .replace(/−/g, '-')
+                .replace(/³√\(/g, 'cbrt(')
+                .replace(/√\(/g, 'sqrt(')
+                .replace(/π/g, 'PI')
+                .replace(/Ans/g, `(${calcLastAns})`);
+
+            // Multiplicación implícita estilo Casio
+            expr = expr
+                .replace(/(\d|\)|PI|e)\s*(?=(?:\(|sqrt\(|cbrt\(|log\(|ln\(|abs\(|PI\b|e\b))/g, '$1*')
+                .replace(/\)\s*(?=\d)/g, ')*')
+                .replace(/(PI|e)\s*(?=\d)/g, '$1*');
+
+            // Precedencia correcta de potencias negativas tipo 10^-4 o 2^-3
+            expr = expr.replace(/\^/g, '**');
+            // En JS (-a)**b requiere paréntesis en base negativa unaria; aquí convertimos -(x**y) si aplica o dejamos operador estándar
+            // Reemplazar funciones matemáticas seguras
+            expr = expr
+                .replace(/\blog\(/g, 'Math.log10(')
+                .replace(/\bln\(/g, 'Math.log(')
+                .replace(/\bsqrt\(/g, 'Math.sqrt(')
+                .replace(/\bcbrt\(/g, 'Math.cbrt(')
+                .replace(/\babs\(/g, 'Math.abs(')
+                .replace(/\bPI\b/g, 'Math.PI')
+                .replace(/\be\b/g, 'Math.E');
+
+            // Validar que solo queden caracteres matemáticos seguros
+            const stripped = expr.replace(/Math\.(log10|log|sqrt|cbrt|abs|PI|E)/g, '');
+            if (!/^[0-9+\-*/().\sE]+$/i.test(stripped)) {
+                throw new Error('Syntax Error');
+            }
+
+            const fn = new Function('"use strict"; return (' + expr + ');');
+            return fn();
+        }
+
+        function calcResult() {
+            if (!calcExpr) return;
+            try {
+                const res = evalCasioExpression(calcExpr);
+                if (typeof res !== 'number' || Number.isNaN(res) || !Number.isFinite(res)) {
+                    document.getElementById('calc-expr-line').innerText = calcExpr;
+                    document.getElementById('calc-display').innerText = "Math Error";
+                    calcJustEvaluated = true;
+                    return;
+                }
+                document.getElementById('calc-expr-line').innerText = calcExpr + " =";
+                const formatted = formatCasioNumber(res);
+                document.getElementById('calc-display').innerText = formatted;
+                calcLastAns = res;
+                document.getElementById('calc-ans-indicator').innerText = "ANS=" + formatCasioNumber(res);
+                calcJustEvaluated = true;
+            } catch (e) {
+                document.getElementById('calc-expr-line').innerText = calcExpr;
+                document.getElementById('calc-display').innerText = "Syntax Error";
+                calcJustEvaluated = true;
+            }
+        }
+
+        function updateCalcUI() {
+            const exprEl = document.getElementById('calc-expr-line');
+            exprEl.innerText = calcExpr || "0";
+            exprEl.scrollLeft = exprEl.scrollWidth;
+            if (!calcJustEvaluated && calcExpr === "") {
+                document.getElementById('calc-display').innerText = "0";
+            }
+        }
+
+        function calcCopyResult() {
+            const val = document.getElementById('calc-display').innerText;
+            const btn = document.getElementById('calc-copy-btn');
+            if (navigator.clipboard && val) {
+                navigator.clipboard.writeText(val).then(() => {
+                    btn.innerText = "COPIADO";
+                    setTimeout(() => { btn.innerText = "COPIAR"; }, 1200);
+                }).catch(() => {});
+            }
+        }
+
+        // Soporte de teclado físico cuando la pestaña Calculadora está activa
+        document.addEventListener('keydown', function(ev) {
+            const tabBasic = document.getElementById('tab-basic');
+            if (!tabBasic || tabBasic.classList.contains('hidden')) return;
+            const tag = (document.activeElement && document.activeElement.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+            if (ev.key >= '0' && ev.key <= '9') { ev.preventDefault(); calcInsert(ev.key); }
+            else if (ev.key === '.') { ev.preventDefault(); calcInsert('.'); }
+            else if (ev.key === '+') { ev.preventDefault(); calcInsert('+'); }
+            else if (ev.key === '-') { ev.preventDefault(); calcInsert('−'); }
+            else if (ev.key === '*') { ev.preventDefault(); calcInsert('×'); }
+            else if (ev.key === '/') { ev.preventDefault(); calcInsert('÷'); }
+            else if (ev.key === '^') { ev.preventDefault(); calcInsert('^'); }
+            else if (ev.key === '(' || ev.key === ')') { ev.preventDefault(); calcInsert(ev.key); }
+            else if (ev.key === 'Enter' || ev.key === '=') { ev.preventDefault(); calcResult(); }
+            else if (ev.key === 'Backspace') { ev.preventDefault(); calcDelete(); }
+            else if (ev.key === 'Escape') { ev.preventDefault(); calcClear(); }
+        });
+
+        // --- UNIFORMIDAD USP <905> ---
+        function addUCRow() {
+            const tbody = document.getElementById('ucTableBody');
+            const rowCount = tbody.children.length + 1;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td class="py-3 text-[10px] font-mono bg-slate-50 border-r text-slate-400">${rowCount}</td><td><input type="number" step="any" class="uc-area" oninput="calculateUniformity()"></td><td><input type="number" step="any" class="uc-conc" oninput="calculateUniformity()"></td><td class="bg-indigo-50/50 text-xs font-bold text-indigo-700 uc-res">--</td>`;
+            tbody.appendChild(tr);
+        }
+
+        function calculateUniformity() {
+            const stdArea = parseFloat(document.getElementById('ucStdArea').value);
+            const stdConc = parseFloat(document.getElementById('ucStdConc').value);
+            const areas = document.querySelectorAll('.uc-area'), concs = document.querySelectorAll('.uc-conc'), results = document.querySelectorAll('.uc-res');
+            let values = [];
+            areas.forEach((el, i) => {
+                const aM = parseFloat(el.value), cM = parseFloat(concs[i].value);
+                if (!isNaN(stdArea) && !isNaN(stdConc) && !isNaN(aM) && !isNaN(cM) && stdArea !== 0 && cM !== 0) {
+                    const perc = (aM / stdArea) * (stdConc / cM) * 100;
+                    results[i].innerText = perc.toFixed(2) + "%";
+                    values.push(perc);
+                } else results[i].innerText = "--";
+            });
+            if (values.length >= 2) {
+                const mean = values.reduce((a, b) => a + b, 0) / values.length;
+                const sd = Math.sqrt(values.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (values.length - 1));
+                document.getElementById('ucMean').innerText = mean.toFixed(2) + "%";
+                document.getElementById('ucSD').innerText = sd.toFixed(3);
+                const k = 2.4; 
+                let VA;
+                // Lógica de cálculo solicitada para VA
+                if (mean >= 98.5 && mean <= 101.5) VA = k * sd;
+                else if (mean < 98.5) VA = Math.abs(98.5 - mean) + (k * sd);
+                else VA = Math.abs(mean - 101.5) + (k * sd);
+                document.getElementById('ucVA').innerText = VA.toFixed(2);
+                const sEl = document.getElementById('ucStatus');
+                sEl.innerText = VA <= 15.0 ? "CUMPLE (VA ≤ 15.0)" : "NO CUMPLE (VA > 15.0)";
+                sEl.className = VA <= 15.0 ? "text-[10px] font-bold uppercase mt-2 text-emerald-400" : "text-[10px] font-bold uppercase mt-2 text-amber-400";
+            }
+        }
+
+        // --- CROMATOGRAFÍA ---
+        function addChromSampleRow() {
+            const tbody = document.getElementById('chromSampleTableBody');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td class="text-center text-[10px] font-mono bg-slate-50 border-r">?</td><td><input type="number" step="any" class="chrom-sample-area" oninput="calculateChromSamples()"></td><td><input type="number" step="any" class="chrom-sample-conc" oninput="calculateChromSamples()"></td><td class="bg-indigo-50/50 text-center text-xs font-bold text-indigo-700 chrom-purity-result">--</td><td class="text-center"><button onclick="this.closest('tr').remove(); calculateChromSamples();" class="text-slate-300">×</button></td>`;
+            tbody.appendChild(tr);
+        }
+
+        function calculateChromSamples() {
+            const aS = parseFloat(document.getElementById('chromSampleAreaStd').value), cS = parseFloat(document.getElementById('chromSampleConcStd').value); 
+            let ps = [];
+            document.querySelectorAll('#chromSampleTableBody tr').forEach(r => { 
+                const aM = parseFloat(r.querySelector('.chrom-sample-area').value), cM = parseFloat(r.querySelector('.chrom-sample-conc').value), res = r.querySelector('.chrom-purity-result'); 
+                if(!isNaN(aS) && !isNaN(cS) && !isNaN(aM) && !isNaN(cM) && aS !== 0 && cM !== 0) {
+                    const p = (aM/aS)*(cS/cM)*100;
+                    res.innerText = p.toFixed(2)+"%"; 
+                    ps.push(p);
+                } else res.innerText = "--";
+            });
+            const meanB = document.getElementById('chromMeanResult'), cvB = document.getElementById('chromCVResult');
+            if(ps.length > 0) {
+                const mean = ps.reduce((a, b) => a + b, 0) / ps.length;
+                meanB.innerText = mean.toFixed(2) + "%";
+                let std = 0; if(ps.length > 1) std = Math.sqrt(ps.reduce((a, b) => a + Math.pow(b-mean, 2), 0)/(ps.length-1));
+                cvB.innerText = (mean !== 0) ? ((std/mean)*100).toFixed(2) + "%" : "0.00%";
+            } else { meanB.innerText = "0.00%"; cvB.innerText = "0.00%"; }
+        }
+
+        // --- ESTADÍSTICA ---
+        function addStatRow(v = '') {
+            statRows++; const tr = document.createElement('tr');
+            tr.innerHTML = `<td class="text-center text-[9px] font-mono bg-slate-50 border-r w-12 border-slate-200 text-slate-400">${statRows}</td><td><input type="number" step="any" class="stat-input w-full" value="${v}" oninput="calculateStats()"></td><td class="w-8 text-center border-slate-200"><button onclick="this.closest('tr').remove(); calculateStats();" class="text-slate-300">×</button></td>`;
+            document.getElementById('statsTableBody').appendChild(tr);
+        }
+        function calculateStats() {
+            const vs = Array.from(document.querySelectorAll('.stat-input')).map(i => i.value).filter(v => v !== "").map(Number);
+            if(vs.length === 0) return;
+            const m = vs.reduce((a, b) => a + b, 0) / vs.length;
+            document.getElementById('statMean').innerText = m.toFixed(2);
+            let s = 0; if(vs.length > 1) s = Math.sqrt(vs.reduce((a, b) => a + Math.pow(b - m, 2), 0) / (vs.length - 1));
+            document.getElementById('statStdDev').innerText = s.toFixed(3);
+            document.getElementById('statCV').innerText = (m!==0 ? (s/Math.abs(m)*100).toFixed(1)+"%" : "0.0%");
+        }
+
+        // --- REGRESIÓN E INTERPOLACIÓN ---
+        function addRow(vx='', vy='') {
+            regRows++; const tr = document.createElement('tr');
+            tr.innerHTML = `<td class="text-center text-[10px] font-mono bg-slate-50 border-r border-slate-200 text-slate-400">${regRows}</td><td><input type="number" step="any" class="reg-x-input" value="${vx}" oninput="calculateRegression()"></td><td><input type="number" step="any" class="reg-y-input" value="${vy}" oninput="calculateRegression()"></td><td class="text-center"><button onclick="this.closest('tr').remove(); calculateRegression();" class="text-red-400 px-2">×</button></td>`;
+            document.getElementById('dataTableBody').appendChild(tr);
+        }
+
+        function calculateRegression() {
+            const xs = Array.from(document.querySelectorAll('.reg-x-input')).map(i => i.value).filter(v => v !== "").map(Number), ys = Array.from(document.querySelectorAll('.reg-y-input')).map(i => i.value).filter(v => v !== "").map(Number);
+            if(xs.length < 2 || xs.length !== ys.length) { regModel.hasData = false; return; }
+            const n = xs.length; let sX = 0, sY = 0, sXY = 0, sXX = 0, sYY = 0;
+            for(let i=0; i<n; i++) { sX += xs[i]; sY += ys[i]; sXY += xs[i]*ys[i]; sXX += xs[i]*xs[i]; sYY += ys[i]*ys[i]; }
+            const den = (n * sXX - sX * sX); if(den === 0) return;
+            const m = (n * sXY - sX * sY) / den, b = (sY - m * sX) / n;
+            const rNum = (n * sXY - sX * sY);
+            const rDen = Math.sqrt((n * sXX - sX * sX) * (n * sYY - sY * sY));
+            const r = (rDen !== 0) ? rNum / rDen : 0;
+            const r2 = r * r;
+            regModel = { m, b, r, r2, hasData: true };
+            document.getElementById('equationDisplay').innerText = `y = ${m.toFixed(4)}x ${b>=0?'+':'-'} ${Math.abs(b).toFixed(4)}`;
+            document.getElementById('slopeRes').innerText = m.toFixed(4);
+            document.getElementById('interceptRes').innerText = b.toFixed(4);
+            document.getElementById('rRes').innerText = r.toFixed(4);
+            document.getElementById('r2Res').innerText = r2.toFixed(4);
+            updateChart(xs, ys, m, b);
+        }
+
+        function calculateXtoY() { const v = parseFloat(document.getElementById('interpInputX').value); if(!isNaN(v) && regModel.hasData) document.getElementById('interpResultY').innerText = (regModel.m * v + regModel.b).toFixed(4); }
+        function calculateYtoX() { const v = parseFloat(document.getElementById('interpInputY').value); if(!isNaN(v) && regModel.hasData && regModel.m !== 0) document.getElementById('interpResultX').innerText = ((v - regModel.b)/regModel.m).toFixed(4); }
+        function syncInterpolation() { if(regModel.hasData) document.getElementById('interpEquationInfo').innerText = `Curva actual: y = ${regModel.m.toFixed(4)}x ${regModel.b >= 0 ? '+' : '-'} ${Math.abs(regModel.b).toFixed(4)}`; }
+
+        // --- SOLUCIONES Y DILUCIONES ---
+        function setReagentType(t) { currentReagentType = t; toggleSolFields(); calculateSolution(); }
+        function toggleSolFields() { document.getElementById('fieldValence').classList.toggle('hidden', document.getElementById('solType').value !== 'n'); document.getElementById('fieldDensity').classList.toggle('hidden', currentReagentType !== 'liquid'); }
+        function calculateSolution() {
+            const mw = parseFloat(document.getElementById('solMW').value), pur = parseFloat(document.getElementById('solPurity').value), vol = parseFloat(document.getElementById('solVol').value), con = parseFloat(document.getElementById('solConc').value);
+            const resV = document.getElementById('solResultVal'), resU = document.getElementById('solResultUnit');
+            if(isNaN(mw) || isNaN(pur) || isNaN(vol) || isNaN(con) || pur <= 0) return;
+            let gp = (document.getElementById('solType').value === 'm') ? con * (vol/1000) * mw : con * (vol/1000) * (mw / (parseFloat(document.getElementById('solValence').value)||1));
+            const tm = gp / (pur/100);
+            if(currentReagentType === 'solid') { resV.innerText = tm.toFixed(4); resU.innerText = "GRAMOS A PESAR (g)"; }
+            else { const den = parseFloat(document.getElementById('solDensity').value); resV.innerText = (tm/den).toFixed(4); resU.innerText = "MILILITROS A MEDIR (mL)"; }
+        }
+        function calculateDilution() { const c1 = parseFloat(document.getElementById('dilutionC1').value), c2 = parseFloat(document.getElementById('dilutionC2').value), v2 = parseFloat(document.getElementById('dilutionV2').value); if(!isNaN(c1) && c1 > 0) document.getElementById('dilutionV1Result').innerText = ((c2 * v2)/c1).toFixed(3); }
+        function calculateLODLOQ() { const s = parseFloat(document.getElementById('lodSigma').value), m = parseFloat(document.getElementById('lodSlope').value); if(!isNaN(s) && !isNaN(m) && m !== 0) { document.getElementById('lodResultVal').innerText = (3.3 * s / m).toFixed(4); document.getElementById('loqResultVal').innerText = (10 * s / m).toFixed(4); } }
+
+        // --- CHART JS ---
+        function initChart() {
+            const ctx = document.getElementById('regressionChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        { label: 'Puntos', data: [], backgroundColor: '#6366f1', pointRadius: 6 },
+                        { label: 'Línea', data: [], type: 'line', borderColor: '#f59e0b', borderWidth: 2, fill: false, pointRadius: 0 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { color: '#f1f5f9' } }, y: { grid: { color: '#f1f5f9' } } } }
+            });
+        }
+        function updateChart(xs, ys, m, b) {
+            const scatter = xs.map((x, i) => ({ x, y: ys[i] }));
+            const minX = Math.min(...xs), maxX = Math.max(...xs), p = (maxX - minX) * 0.1 || 1;
+            const line = [{ x: minX - p, y: m*(minX-p)+b }, { x: maxX + p, y: m*(maxX+p)+b }];
+            chartInstance.data.datasets[0].data = scatter;
+            chartInstance.data.datasets[1].data = line;
+            chartInstance.update();
+        }
+
+        // --- INICIALIZACIÓN ---
+        window.onload = () => {
+            for(let i=0; i<5; i++) addRow();
+            for(let i=0; i<5; i++) addStatRow();
+            for(let i=0; i<3; i++) addChromSampleRow();
+            for(let i=0; i<10; i++) addUCRow();
+            initChart();
+        };
+
+        function fillUCDemo() { 
+            document.getElementById('ucStdArea').value = 500000; 
+            document.getElementById('ucStdConc').value = 0.5; 
+            document.querySelectorAll('.uc-area').forEach(e => e.value = (500000 + (Math.random()*20000-10000)).toFixed(0)); 
+            document.querySelectorAll('.uc-conc').forEach(e => e.value = 0.5); 
+            calculateUniformity(); 
+        }
+        function clearTable() { document.getElementById('dataTableBody').innerHTML = ''; regRows = 0; for(let i=0; i<5; i++) addRow(); calculateRegression(); }
+        function loadDemoData() { document.getElementById('dataTableBody').innerHTML = ''; regRows = 0; [[1, 10.5], [2, 21.2], [3, 30.8], [4, 41.5], [5, 52.3]].forEach(p => addRow(p[0], p[1])); calculateRegression(); }
+        function switchChromSubTab(subTab) {
+            document.getElementById('chrom-sub-samples').classList.toggle('hidden', subTab !== 'samples');
+            document.getElementById('chrom-sub-repro').classList.toggle('hidden', subTab !== 'repro');
+            document.getElementById('btn-chrom-samples').className = subTab === 'samples' ? 'flex-1 py-3 rounded-xl font-bold text-[10px] uppercase sub-tab-active shadow-sm transition-all' : 'flex-1 py-3 rounded-xl font-bold text-[10px] uppercase bg-white text-slate-400 shadow-sm transition-all';
+            document.getElementById('btn-chrom-repro').className = subTab === 'repro' ? 'flex-1 py-3 rounded-xl font-bold text-[10px] uppercase sub-tab-active shadow-sm transition-all' : 'flex-1 py-3 rounded-xl font-bold text-[10px] uppercase bg-white text-slate-400 shadow-sm transition-all';
+        }
+        function calculateChromRepro() {
+            const a1 = parseFloat(document.getElementById('chromArea1').value), c1 = parseFloat(document.getElementById('chromConc1').value), a2 = parseFloat(document.getElementById('chromArea2').value), c2 = parseFloat(document.getElementById('chromConc2').value);
+            if(!isNaN(a1) && !isNaN(c1) && !isNaN(a2) && !isNaN(c2) && a2 !== 0 && c1 !== 0) document.getElementById('chromResult').innerText = ((a1 / a2) * (c2 / c1) * 100).toFixed(2) + "%";
+        }
+    </script>
+</body>
+</html>
