@@ -685,10 +685,23 @@ img, video { max-width: 100%; height: auto; }
             text-align: center;
         }
 
-        .tab-active {
+        .tab-active, .sub-tab-active {
             background-color: #4f46e5;
             color: white !important;
             box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Mejora de contraste para etiquetas secundarias y textos sobre fondos claros/oscuros */
+        .text-slate-400 {
+            color: #475569 !important;
+        }
+        .bg-slate-900 .opacity-30,
+        .bg-slate-900 .opacity-40,
+        .bg-indigo-600 .opacity-50 {
+            opacity: 0.85 !important;
+        }
+        .excel-table input {
+            color: #0f172a;
         }
 
         .scrollbar-hide::-webkit-scrollbar { display: none; }
@@ -912,10 +925,8 @@ img, video { max-width: 100%; height: auto; }
                     <button onclick="switchTab('interpolation')" id="btn-tab-interp" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Interpolar</button>
                     <button onclick="switchTab('statistics')" id="btn-tab-stats" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Estadística Básica</button>
                     <button onclick="switchTab('chromatography')" id="btn-tab-chrom" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Cromatografía</button>
-                    <button onclick="switchTab('uniformity')" id="btn-tab-uniformity" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Uniformidad USP</button>
-                    <button onclick="switchTab('solutions')" id="btn-tab-sol" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Soluciones</button>
-                    <button onclick="switchTab('dilutions')" id="btn-tab-dilutions" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Diluciones</button>
-                    <button onclick="switchTab('lodloq')" id="btn-tab-lodloq" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-400 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">LOD / LOQ</button>
+                    <button onclick="switchTab('uniformity')" id="btn-tab-uniformity" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-600 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Uniformidad USP</button>
+                    <button onclick="switchTab('solutions')" id="btn-tab-sol" class="px-5 py-3 rounded-xl font-bold transition-all text-slate-600 whitespace-nowrap text-[10px] uppercase tracking-wider flex-shrink-0">Soluciones</button>
                 </nav>
 
                 <button onclick="scrollTabs(180)" class="nav-scroll-btn">
@@ -1223,30 +1234,6 @@ img, video { max-width: 100%; height: auto; }
             </div>
         </section>
 
-        <!-- MÓDULO: DILUCIONES -->
-        <section id="tab-dilutions" class="hidden fade-in space-y-4 text-center">
-            <div class="bg-white p-8 rounded-[3rem] border border-slate-200 shadow-sm space-y-8">
-                <div class="grid grid-cols-2 gap-4">
-                    <div><label class="text-[10px] font-black text-slate-400 uppercase">C₁ (Stock)</label><input type="number" id="dilutionC1" oninput="calculateDilution()" class="w-full p-5 bg-slate-50 rounded-2xl font-black text-2xl text-center border outline-none"></div>
-                    <div><label class="text-[10px] font-black text-slate-400 uppercase">C₂ (Deseada)</label><input type="number" id="dilutionC2" oninput="calculateDilution()" class="w-full p-5 bg-slate-50 rounded-2xl font-black text-2xl text-center border outline-none"></div>
-                    <div class="col-span-2"><label class="text-[10px] font-black text-slate-400 uppercase">V₂ (Vol Final)</label><input type="number" id="dilutionV2" oninput="calculateDilution()" class="w-full p-5 bg-slate-50 rounded-2xl font-black text-2xl text-center border outline-none"></div>
-                </div>
-                <div class="bg-slate-900 rounded-[3rem] p-12 text-white text-center shadow-2xl"><span class="text-[10px] font-black opacity-30 uppercase block mb-3 italic">Volumen a tomar (V₁)</span><div id="dilutionV1Result" class="text-7xl font-black tracking-tighter">--</div></div>
-            </div>
-        </section>
-
-        <!-- MÓDULO: LOD/LOQ -->
-        <section id="tab-lodloq" class="hidden fade-in space-y-4 text-center">
-            <div class="grid grid-cols-1 gap-4">
-                <div class="bg-white p-8 rounded-3xl border shadow-sm grid grid-cols-1 gap-5">
-                    <input type="number" id="lodSigma" oninput="calculateLODLOQ()" placeholder="Ruido Blanco (σ)" class="w-full p-5 bg-slate-50 rounded-3xl font-black text-2xl border text-center">
-                    <input type="number" id="lodSlope" oninput="calculateLODLOQ()" placeholder="Pendiente (m)" class="w-full p-5 bg-slate-50 rounded-3xl font-black text-2xl border text-center">
-                </div>
-                <div class="bg-indigo-600 p-10 rounded-[3rem] text-white shadow-xl"><span class="text-[10px] font-black opacity-60 uppercase block">LOD (Detección)</span><div id="lodResultVal" class="text-6xl font-black tracking-tighter">--</div></div>
-                <div class="bg-white p-10 rounded-[3rem] text-indigo-600 border-4 border-indigo-100 shadow-lg"><span class="text-[10px] font-black text-slate-400 uppercase block">LOQ (Cuantificación)</span><div id="loqResultVal" class="text-6xl font-black tracking-tighter">--</div></div>
-            </div>
-        </section>
-
     </div>
 
     <script>
@@ -1261,9 +1248,9 @@ img, video { max-width: 100%; height: auto; }
 
         function switchTab(tab) {
             // IDs de los contenedores de secciones
-            const list = ['tab-basic', 'tab-data', 'tab-interpolation', 'tab-statistics', 'tab-chromatography', 'tab-uniformity', 'tab-solutions', 'tab-dilutions', 'tab-lodloq'];
+            const list = ['tab-basic', 'tab-data', 'tab-interpolation', 'tab-statistics', 'tab-chromatography', 'tab-uniformity', 'tab-solutions'];
             // IDs de los botones de navegación
-            const btns = ['btn-tab-basic', 'btn-tab-data', 'btn-tab-interp', 'btn-tab-stats', 'btn-tab-chrom', 'btn-tab-uniformity', 'btn-tab-sol', 'btn-tab-dilutions', 'btn-tab-lodloq'];
+            const btns = ['btn-tab-basic', 'btn-tab-data', 'btn-tab-interp', 'btn-tab-stats', 'btn-tab-chrom', 'btn-tab-uniformity', 'btn-tab-sol'];
             
             // Ocultar todas las secciones y resetear estilos de botones
             list.forEach(t => {
@@ -1274,7 +1261,7 @@ img, video { max-width: 100%; height: auto; }
                 const el = document.getElementById(b);
                 if(el) {
                     el.classList.remove('tab-active'); 
-                    el.classList.add('text-slate-400');
+                    el.classList.add('text-slate-600');
                 }
             });
             
@@ -1282,14 +1269,12 @@ img, video { max-width: 100%; height: auto; }
             const map = { 
                 basic: 'tab-basic', data: 'tab-data', interpolation: 'tab-interpolation', 
                 statistics: 'tab-statistics', chromatography: 'tab-chromatography', 
-                uniformity: 'tab-uniformity', solutions: 'tab-solutions', 
-                dilutions: 'tab-dilutions', lodloq: 'tab-lodloq' 
+                uniformity: 'tab-uniformity', solutions: 'tab-solutions' 
             };
             const btnMap = { 
                 basic: 'btn-tab-basic', data: 'btn-tab-data', interpolation: 'btn-tab-interp', 
                 statistics: 'btn-tab-stats', chromatography: 'btn-tab-chrom', 
-                uniformity: 'btn-tab-uniformity', solutions: 'btn-tab-sol', 
-                dilutions: 'btn-tab-dilutions', lodloq: 'btn-tab-lodloq' 
+                uniformity: 'btn-tab-uniformity', solutions: 'btn-tab-sol' 
             };
             
             const targetSection = document.getElementById(map[tab]);
@@ -1298,7 +1283,7 @@ img, video { max-width: 100%; height: auto; }
             if(targetSection) targetSection.classList.remove('hidden');
             if(targetBtn) {
                 targetBtn.classList.add('tab-active');
-                targetBtn.classList.remove('text-slate-400');
+                targetBtn.classList.remove('text-slate-600');
             }
             
             if(tab === 'interpolation') syncInterpolation();
@@ -1621,20 +1606,39 @@ img, video { max-width: 100%; height: auto; }
         function calculateYtoX() { const v = parseFloat(document.getElementById('interpInputY').value); if(!isNaN(v) && regModel.hasData && regModel.m !== 0) document.getElementById('interpResultX').innerText = ((v - regModel.b)/regModel.m).toFixed(4); }
         function syncInterpolation() { if(regModel.hasData) document.getElementById('interpEquationInfo').innerText = `Curva actual: y = ${regModel.m.toFixed(4)}x ${regModel.b >= 0 ? '+' : '-'} ${Math.abs(regModel.b).toFixed(4)}`; }
 
-        // --- SOLUCIONES Y DILUCIONES ---
-        function setReagentType(t) { currentReagentType = t; toggleSolFields(); calculateSolution(); }
+        // --- SOLUCIONES ---
+        function setReagentType(t) {
+            currentReagentType = t;
+            const solidBtn = document.getElementById('btn-sol-solid');
+            const liquidBtn = document.getElementById('btn-sol-liquid');
+            solidBtn.className = t === 'solid'
+                ? 'flex-1 py-4 rounded-xl text-[11px] font-black transition-all bg-indigo-600 text-white shadow-lg uppercase'
+                : 'flex-1 py-4 rounded-xl text-[11px] font-black transition-all text-slate-600 uppercase';
+            liquidBtn.className = t === 'liquid'
+                ? 'flex-1 py-4 rounded-xl text-[11px] font-black transition-all bg-indigo-600 text-white shadow-lg uppercase'
+                : 'flex-1 py-4 rounded-xl text-[11px] font-black transition-all text-slate-600 uppercase';
+            toggleSolFields();
+            calculateSolution();
+        }
         function toggleSolFields() { document.getElementById('fieldValence').classList.toggle('hidden', document.getElementById('solType').value !== 'n'); document.getElementById('fieldDensity').classList.toggle('hidden', currentReagentType !== 'liquid'); }
         function calculateSolution() {
             const mw = parseFloat(document.getElementById('solMW').value), pur = parseFloat(document.getElementById('solPurity').value), vol = parseFloat(document.getElementById('solVol').value), con = parseFloat(document.getElementById('solConc').value);
             const resV = document.getElementById('solResultVal'), resU = document.getElementById('solResultUnit');
-            if(isNaN(mw) || isNaN(pur) || isNaN(vol) || isNaN(con) || pur <= 0) return;
+            if(isNaN(mw) || isNaN(pur) || isNaN(vol) || isNaN(con) || pur <= 0) {
+                resV.innerText = "--";
+                resU.innerText = "Complete los parámetros";
+                return;
+            }
             let gp = (document.getElementById('solType').value === 'm') ? con * (vol/1000) * mw : con * (vol/1000) * (mw / (parseFloat(document.getElementById('solValence').value)||1));
             const tm = gp / (pur/100);
             if(currentReagentType === 'solid') { resV.innerText = tm.toFixed(4); resU.innerText = "GRAMOS A PESAR (g)"; }
-            else { const den = parseFloat(document.getElementById('solDensity').value); resV.innerText = (tm/den).toFixed(4); resU.innerText = "MILILITROS A MEDIR (mL)"; }
+            else {
+                const den = parseFloat(document.getElementById('solDensity').value);
+                if(isNaN(den) || den <= 0) { resV.innerText = "--"; resU.innerText = "Ingrese la densidad (g/mL)"; return; }
+                resV.innerText = (tm/den).toFixed(4);
+                resU.innerText = "MILILITROS A MEDIR (mL)";
+            }
         }
-        function calculateDilution() { const c1 = parseFloat(document.getElementById('dilutionC1').value), c2 = parseFloat(document.getElementById('dilutionC2').value), v2 = parseFloat(document.getElementById('dilutionV2').value); if(!isNaN(c1) && c1 > 0) document.getElementById('dilutionV1Result').innerText = ((c2 * v2)/c1).toFixed(3); }
-        function calculateLODLOQ() { const s = parseFloat(document.getElementById('lodSigma').value), m = parseFloat(document.getElementById('lodSlope').value); if(!isNaN(s) && !isNaN(m) && m !== 0) { document.getElementById('lodResultVal').innerText = (3.3 * s / m).toFixed(4); document.getElementById('loqResultVal').innerText = (10 * s / m).toFixed(4); } }
 
         // --- CHART JS ---
         function initChart() {

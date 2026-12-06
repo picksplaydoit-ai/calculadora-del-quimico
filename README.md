@@ -14,8 +14,6 @@ Aplicación web estática (extraída y mejorada desde su versión Android) con h
 - **Cromatografía**
 - **Uniformidad USP <905>**
 - **Soluciones**
-- **Diluciones**
-- **LOD / LOQ**
 
 ## Despliegue en Vercel
 
